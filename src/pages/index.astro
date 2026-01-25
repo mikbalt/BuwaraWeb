@@ -12,7 +12,7 @@ import Header from '../components/Header.astro';
       <!-- Map Image -->
       <div class="map-image-wrapper">
         <img
-          src="/images/illustrations/home-map.jpeg"
+          src="/images/illustrations/home-map.jpg"
           alt="Buwara Map"
           class="map-image"
         />
@@ -25,8 +25,8 @@ import Header from '../components/Header.astro';
 
           <!-- Journeys List -->
           <div class="journeys-list">
-            <div class="journey-item">JOURNEY 01 - PAST & PRESENT</div>
-            <div class="journey-item">JOURNEY 02 - FUTURE</div>
+            <a href="/journey/journey-01" class="journey-item">JOURNEY 01 - PAST & PRESENT</a>
+            <a href="/journey/journey-02" class="journey-item">JOURNEY 02 - FUTURE</a>
           </div>
 
           <!-- Description -->
@@ -142,6 +142,19 @@ import Header from '../components/Header.astro';
     color: var(--color-primary);
     letter-spacing: 0.05em;
     text-transform: uppercase;
+    text-decoration: none;
+    display: block;
+    transition: all 0.2s ease;
+    padding: 0.25rem 0;
+  }
+
+  .journey-item:hover {
+    color: var(--color-slate);
+    transform: translateX(4px);
+  }
+
+  .journey-item:active {
+    color: var(--color-ink);
   }
 
   /* Map Description */

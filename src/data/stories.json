@@ -1,0 +1,103 @@
+[
+  {
+    "id": "story-001",
+    "code": "J01-001",
+    "title": "Vernacular Dilemma",
+    "subtitle": "Discussion about old things in post-modern era.",
+    "artist": "Artist Name",
+    "articleAuthor": "Nakula Sadewa",
+    "location": "Makassar, Sulawesi Selatan",
+    "journeyId": "journey-01",
+    "publishDate": "2024-11-02",
+    "year": "2024",
+    "sections": [
+      {
+        "number": "01",
+        "title": "Mahasa",
+        "subtitle": "West Sulawesi, Indonesia",
+        "image": "/images/artworks/image1.png",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum"
+      },
+      {
+        "number": "02",
+        "title": "Section Two Title",
+        "subtitle": "Location for section two",
+        "image": "/images/artworks/image2.png",
+        "text": "Second section content. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      },
+      {
+        "number": "03",
+        "title": "Section Three Title",
+        "subtitle": "Location for section three",
+        "image": "/images/artworks/image1.png",
+        "text": "Third section content. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+      }
+    ],
+    "closingQuestion": "What does this story reveal about our relationship with the past and present?"
+  },
+  {
+    "id": "story-002",
+    "code": "J01-002",
+    "title": "Story Title Two",
+    "subtitle": "Echoes of Heritage",
+    "artist": "Artist Name",
+    "articleAuthor": "Nakula Sadewa",
+    "location": "Bandung, Jawa Barat",
+    "journeyId": "journey-01",
+    "publishDate": "2024-10-15",
+    "year": "2024",
+    "sections": [
+      {
+        "number": "01",
+        "title": "First Chapter",
+        "subtitle": "Bandung Heritage",
+        "image": "/images/artworks/image1.png",
+        "text": "First paragraph introducing the story and its context in Bandung. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      },
+      {
+        "number": "02",
+        "title": "Second Chapter",
+        "subtitle": "Colonial Architecture",
+        "image": "/images/artworks/image2.png",
+        "text": "Second paragraph providing deeper insights and reflections. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      }
+    ],
+    "closingQuestion": "How do we preserve cultural heritage while embracing change?"
+  },
+  {
+    "id": "story-003",
+    "code": "J01-003",
+    "title": "Story Title Three",
+    "subtitle": "Urban Transformations",
+    "artist": "Artist Name",
+    "articleAuthor": "Nakula Sadewa",
+    "location": "Yogyakarta, DI Yogyakarta",
+    "journeyId": "journey-01",
+    "publishDate": "2024-09-28",
+    "year": "2024",
+    "sections": [
+      {
+        "number": "01",
+        "title": "Opening",
+        "subtitle": "Yogyakarta, DI Yogyakarta",
+        "image": "/images/artworks/image1.png",
+        "text": "Opening paragraph about urban transformation in Yogyakarta. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      },
+      {
+        "number": "02",
+        "title": "Development",
+        "subtitle": "Modern Changes",
+        "image": "/images/artworks/image2.png",
+        "text": "Continuing the narrative with deeper analysis. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      },
+      {
+        "number": "03",
+        "title": "Conclusion",
+        "subtitle": "Future Vision",
+        "image": "/images/artworks/image1.png",
+        "text": "Final thoughts on the transformation. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
+      }
+    ],
+    "closingQuestion": "Can cities evolve while maintaining their soul?"
+  }
+]

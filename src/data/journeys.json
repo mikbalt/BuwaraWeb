@@ -1,0 +1,186 @@
+[
+  {
+    "id": "journey-01",
+    "title": "JOURNEY 01",
+    "subtitle": "PAST & PRESENT",
+    "description": "Explore the stories that connect our past with the present, revealing the threads of tradition, memory, and transformation across Indonesian archipelago.",
+    "stories": [
+      {
+        "id": "story-001",
+        "code": "J01-001",
+        "title": "Story Title One",
+        "location": "Makassar, Sulawesi Selatan",
+        "pattern": "pattern1"
+      },
+      {
+        "id": "story-002",
+        "code": "J01-002",
+        "title": "Story Title Two",
+        "location": "Bandung, Jawa Barat",
+        "pattern": "pattern2"
+      },
+      {
+        "id": "story-003",
+        "code": "J01-003",
+        "title": "Story Title Three",
+        "location": "Yogyakarta, DI Yogyakarta",
+        "pattern": "pattern3"
+      },
+      {
+        "id": "story-004",
+        "code": "J01-004",
+        "title": "Story Title Four",
+        "location": "Jakarta, DKI Jakarta",
+        "pattern": "pattern4"
+      },
+      {
+        "id": "story-005",
+        "code": "J01-005",
+        "title": "Story Title Five",
+        "location": "Surabaya, Jawa Timur",
+        "pattern": "pattern5"
+      },
+      {
+        "id": "story-006",
+        "code": "J01-006",
+        "title": "Story Title Six",
+        "location": "Denpasar, Bali",
+        "pattern": "pattern6"
+      },
+      {
+        "id": "story-007",
+        "code": "J01-007",
+        "title": "Story Title Seven",
+        "location": "Medan, Sumatera Utara",
+        "pattern": "pattern1"
+      },
+      {
+        "id": "story-008",
+        "code": "J01-008",
+        "title": "Story Title Eight",
+        "location": "Semarang, Jawa Tengah",
+        "pattern": "pattern2"
+      },
+      {
+        "id": "story-009",
+        "code": "J01-009",
+        "title": "Story Title Nine",
+        "location": "Palembang, Sumatera Selatan",
+        "pattern": "pattern3"
+      },
+      {
+        "id": "story-010",
+        "code": "J01-010",
+        "title": "Story Title Ten",
+        "location": "Malang, Jawa Timur",
+        "pattern": "pattern4"
+      },
+      {
+        "id": "story-011",
+        "code": "J01-011",
+        "title": "Story Title Eleven",
+        "location": "Samarinda, Kalimantan Timur",
+        "pattern": "pattern5"
+      },
+      {
+        "id": "story-012",
+        "code": "J01-012",
+        "title": "Story Title Twelve",
+        "location": "Manado, Sulawesi Utara",
+        "pattern": "pattern6"
+      }
+    ]
+  },
+  {
+    "id": "journey-02",
+    "title": "JOURNEY 02",
+    "subtitle": "FUTURE",
+    "description": "Discover visions of tomorrow, where innovation meets tradition, and new narratives emerge from the evolving landscapes of Indonesian cities.",
+    "stories": [
+      {
+        "id": "story-013",
+        "code": "J02-001",
+        "title": "Future Story One",
+        "location": "Jakarta, DKI Jakarta",
+        "pattern": "pattern1"
+      },
+      {
+        "id": "story-014",
+        "code": "J02-002",
+        "title": "Future Story Two",
+        "location": "Bandung, Jawa Barat",
+        "pattern": "pattern2"
+      },
+      {
+        "id": "story-015",
+        "code": "J02-003",
+        "title": "Future Story Three",
+        "location": "Surabaya, Jawa Timur",
+        "pattern": "pattern3"
+      },
+      {
+        "id": "story-016",
+        "code": "J02-004",
+        "title": "Future Story Four",
+        "location": "Makassar, Sulawesi Selatan",
+        "pattern": "pattern4"
+      },
+      {
+        "id": "story-017",
+        "code": "J02-005",
+        "title": "Future Story Five",
+        "location": "Denpasar, Bali",
+        "pattern": "pattern5"
+      },
+      {
+        "id": "story-018",
+        "code": "J02-006",
+        "title": "Future Story Six",
+        "location": "Yogyakarta, DI Yogyakarta",
+        "pattern": "pattern6"
+      },
+      {
+        "id": "story-019",
+        "code": "J02-007",
+        "title": "Future Story Seven",
+        "location": "Semarang, Jawa Tengah",
+        "pattern": "pattern1"
+      },
+      {
+        "id": "story-020",
+        "code": "J02-008",
+        "title": "Future Story Eight",
+        "location": "Medan, Sumatera Utara",
+        "pattern": "pattern2"
+      },
+      {
+        "id": "story-021",
+        "code": "J02-009",
+        "title": "Future Story Nine",
+        "location": "Balikpapan, Kalimantan Timur",
+        "pattern": "pattern3"
+      },
+      {
+        "id": "story-022",
+        "code": "J02-010",
+        "title": "Future Story Ten",
+        "location": "Pontianak, Kalimantan Barat",
+        "pattern": "pattern4"
+      },
+      {
+        "id": "story-023",
+        "code": "J02-011",
+        "title": "Future Story Eleven",
+        "location": "Ambon, Maluku",
+        "pattern": "pattern5"
+      },
+      {
+        "id": "story-024",
+        "code": "J02-012",
+        "title": "Future Story Twelve",
+        "location": "Jayapura, Papua",
+        "pattern": "pattern6"
+      }
+    ]
+  }
+]
