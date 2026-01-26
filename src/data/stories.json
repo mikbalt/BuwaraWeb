@@ -3,37 +3,37 @@
     "id": "story-001",
     "code": "J01-001",
     "title": "Vernacular Dilemma",
-    "subtitle": "Discussion about old things in post-modern era.",
-    "artist": "Artist Name",
-    "articleAuthor": "Nakula Sadewa",
-    "location": "Makassar, Sulawesi Selatan",
+    "subtitle": "Discussion about old things in post-modern era",
+    "artist": "Radhian",
+    "articleAuthor": "Radhian",
+    "location": "Betawi, Jakarta, Indonesia",
     "journeyId": "journey-01",
-    "publishDate": "2024-11-02",
-    "year": "2024",
+    "publishDate": "2026-01-26",
+    "year": "2026",
     "sections": [
       {
         "number": "01",
-        "title": "Mahasa",
-        "subtitle": "West Sulawesi, Indonesia",
+        "title": "Vernakular vs Modern",
+        "subtitle": "Betawi, Jakarta, Indonesia",
         "image": "/images/artworks/image1.png",
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum"
+        "text": "Vernakular tak mau, tapi modern pun tak sampai. Bagaimana seharusnya kita menggunakan warisan budaya? apakah museumkan yang lama, lalu modifikasi yang masih relevan? atau harus tetap dipertahankan & digunakan sebagaimana adanya?\n\nSecara singkat, vernakular adalah istilah yang merujuk pada sesuatu yang asli, lokal, atau pribumi, berkembang tanpa campur tangan profesional eksternal dan terbentuk dari pengetahuan lokal melalui \"trial and error\" dari pendahulunya. Berbeda dengan kata \"tradisional\", prinsip vernakular tidak bersifat tradisi atau diatur untuk digunakan turun-temurun. Kata \"menggunakan\" rasanya terlalu rendahan jika kita menyandingkannya dengan kata \"budaya\". Seolah budaya hanya sebatas fungsionalitas, untung-rugi, dan seperti sesuatu yang dibuat dalam sebuah pabrik. Namun begitulah pola pikir manusia modern, menilai sesuatu berdasarkan fungsi, efektifitas, efisien, dan universal (fleksibel digunakan untuk semua orang)."
       },
       {
         "number": "02",
-        "title": "Section Two Title",
-        "subtitle": "Location for section two",
+        "title": "Dilema Pasca-Kolonial",
+        "subtitle": "Indonesia Post-Independence",
         "image": "/images/artworks/image2.png",
-        "text": "Second section content. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        "text": "Indonesia merupakan negara multi-kultural yang mengalami masa penjajahan atau kolonialisme. Dari penjajah itulah berbagai ilmu modern masuk ke indonesia sampai ke pelosok-pelosok negri. Setelah Indonesia merdeka, masyarakat Indonesia seolah kebingungan akan budaya mereka sendiri. Satu, mereka punya warisan budaya adat/tradisional (namun dianggap kuno dan membosankan). Dua, mereka terbantu dan suka akan pengetahuan modern yang dibawa penjajah (padahal belum tentu cocok dengan budaya tradisional mereka). Tiga, mereka merasa perlu membuat identitas dan budaya baru yang melambangkan persatuan negara Indonesia (padahal slogan negaranya sendiri adalah \"berbeda-beda tapi tetap satu\")."
       },
       {
         "number": "03",
-        "title": "Section Three Title",
-        "subtitle": "Location for section three",
+        "title": "Tersesat di Era Post-Modern",
+        "subtitle": "Neo-Vernacular Dilemma",
         "image": "/images/artworks/image1.png",
-        "text": "Third section content. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        "text": "Saat ini, kita sudah tidak lagi hidup di era pra-modern (vernakular), juga sudah melewati era modern (zaman penjajahan belanda), kita hidup di zaman post-modern. Salah satu buah dari pemikiran post modern adalah munculnya prinsip Neo-vernakular atau regionalisme kritis dimana seharusnya, pengetahuan vernakular dikombinasikan dengan pengetahuan modern agar kita mendapatkan kemudahan dari pengetahuan modern, namun tetap memiliki nilai luhur ala pengetahuan vernakular. Namun kondisinya, di berbagai tempat di Indonesia, kita seperti tersesat tentang arah budaya kita. Sudah tidak mau dan tidak mungkin vernakular (karena keterbatasan sumber daya alam, dan juga masuknya profesional dengan pengetahuan modern), tapi juga tahu bahwa budaya modern yang mereka gunakan saat ini tidak berdampak baik bagi identitas kultural. Hal ini berjalan terus seiring waktu dan khawatir semuanya jadi terlambat. Sebagian kehilangan rumah-rumah adatnya sembari bergumul mengejar modernitas (berusaha menjadi amerika atau eropa), padahal potensi budaya yang mereka punya jauh lebih besar dari yang mereka kira."
       }
     ],
-    "closingQuestion": "What does this story reveal about our relationship with the past and present?"
+    "closingQuestion": "Menurutmu, siapa pihak yang paling capable untuk merumuskan dan mengimajinasikan perkembangan budaya ala post-modern kedepan? Apakah warga kampung? akademisi? NGO? pemerintah? atau mungkinkah ada kerjasama dari semua pihak itu?"
   },
   {
     "id": "story-002",

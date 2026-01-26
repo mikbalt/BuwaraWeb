@@ -113,6 +113,7 @@ const formatDate = (dateString: string) => {
                   src={section.image}
                   alt={section.title}
                   class="section-image"
+                  data-section-image={index}
                 />
               </div>
 
@@ -124,12 +125,15 @@ const formatDate = (dateString: string) => {
 
                 <!-- Preview Remaining Section Images -->
                 {index < story.sections.length - 1 && (
-                  <div class="next-preview">
-                    {story.sections.slice(index + 1).map((nextSection) => (
+                  <div class="next-preview" data-preview-container={index}>
+                    {story.sections.slice(index + 1).map((nextSection, previewIndex) => (
                       <img
                         src={nextSection.image}
                         alt={nextSection.title}
                         class="preview-image"
+                        data-preview-index={previewIndex}
+                        data-parent-section={index}
+                        data-target-section={index + 1 + previewIndex}
                       />
                     ))}
                   </div>
@@ -260,7 +264,6 @@ const formatDate = (dateString: string) => {
 
 <style>
   html {
-    scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
   }
 
@@ -368,8 +371,6 @@ const formatDate = (dateString: string) => {
     padding: 0.75rem 0 1.5rem;
     border-bottom: 1px solid var(--color-warm);
     margin-bottom: 2rem;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
     min-height: auto;
   }
 
@@ -450,10 +451,7 @@ const formatDate = (dateString: string) => {
   }
 
   .story-section {
-    margin-bottom: 5rem;
-    scroll-margin-top: 7.5rem;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+    margin-bottom: 8rem;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -470,12 +468,21 @@ const formatDate = (dateString: string) => {
     width: 75%;
     max-width: 280px;
     overflow: hidden;
+    position: relative;
+    z-index: 10;
   }
 
   .section-image {
     width: 100%;
     height: auto;
     display: block;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+  }
+
+  .section-image.fading {
+    opacity: 0;
+    transform: scale(0.95);
   }
 
   .section-text-wrapper {
@@ -519,6 +526,8 @@ const formatDate = (dateString: string) => {
     flex-direction: column;
     align-items: center;
     gap: 1rem;
+    position: relative;
+    z-index: 20;
   }
 
   .preview-image {
@@ -527,62 +536,58 @@ const formatDate = (dateString: string) => {
     display: block;
     opacity: 0;
     border-radius: 0.25rem;
-    animation: zoomIn 0.6s ease-out forwards;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInSubtle 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     transform-origin: center;
+    will-change: transform, opacity;
+    position: relative;
   }
 
   .preview-image:nth-child(1) {
-    animation-delay: 0.15s;
+    animation-delay: 0.2s;
   }
 
   .preview-image:nth-child(2) {
-    animation-delay: 0.3s;
+    animation-delay: 0.4s;
   }
 
   .preview-image:nth-child(3) {
-    animation-delay: 0.45s;
-  }
-
-  .preview-image:nth-child(4) {
     animation-delay: 0.6s;
   }
 
-  .preview-image:nth-child(5) {
-    animation-delay: 0.75s;
+  .preview-image:nth-child(4) {
+    animation-delay: 0.8s;
   }
 
-  /* Upcoming preview - scales up as we scroll closer */
-  .preview-image.upcoming {
-    opacity: 0.85 !important;
-    transform: scale(1.3) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  .preview-image:nth-child(5) {
+    animation-delay: 1s;
+  }
+
+  /* Subtle parallax zooming */
+  .preview-image.parallax-active {
+    opacity: 0.85;
+    transform: scale(1.15);
   }
 
   .preview-image:hover {
     opacity: 1;
-    transform: scale(1.15);
-    transition: all 0.3s ease;
+    transform: scale(1.08);
   }
 
-  @keyframes zoomIn {
+  @keyframes fadeInSubtle {
     0% {
       opacity: 0;
-      transform: scale(0.65);
-    }
-    50% {
-      transform: scale(1.08);
+      transform: translateY(10px) scale(0.95);
     }
     100% {
-      opacity: 0.6;
-      transform: scale(1);
+      opacity: 0.5;
+      transform: translateY(0) scale(1);
     }
   }
 
   /* Closing Question */
   .closing-section {
     padding: 3rem 0 2rem;
-    scroll-snap-align: start;
   }
 
   .closing-question {
@@ -796,7 +801,7 @@ const formatDate = (dateString: string) => {
     }
 
     .story-section {
-      scroll-margin-top: 6.5rem;
+      margin-bottom: 10rem;
       padding-top: 0;
     }
 
@@ -846,6 +851,11 @@ const formatDate = (dateString: string) => {
     .section-text {
       font-size: 1rem;
       line-height: 1.8;
+    }
+
+    .section-image-wrapper {
+      width: 100%;
+      max-width: none;
     }
 
     .next-preview {
@@ -923,7 +933,7 @@ const formatDate = (dateString: string) => {
     }
 
     .story-section {
-      scroll-margin-top: 7rem;
+      margin-bottom: 12rem;
     }
 
     .publish-day {
@@ -1005,54 +1015,88 @@ const formatDate = (dateString: string) => {
     });
   }
 
-  // Click on indicator to scroll to section
+  // Click on indicator to scroll to section (smooth, no snap)
   indicators.forEach((indicator, index) => {
     indicator.addEventListener('click', () => {
-      sections[index]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      sections[index]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   });
 
-  // Scale up upcoming preview image based on scroll progress
-  function updatePreviewScaling() {
-    sections.forEach((section, index) => {
+  // Smooth crossfade and subtle parallax effect
+  function updateSmoothTransitions() {
+    const windowHeight = window.innerHeight;
+
+    sections.forEach((section, sectionIndex) => {
       const rect = section.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
+      const sectionImage = section.querySelector('.section-image') as HTMLElement;
+      const previewContainer = section.querySelector('.next-preview');
 
-      // Calculate scroll progress within the section
-      // When section is in lower 40% of viewport, start scaling first preview
-      const sectionBottom = rect.bottom;
-      const triggerPoint = windowHeight * 0.6; // Trigger when section bottom reaches 60% of viewport
+      if (!sectionImage) return;
 
-      if (sectionBottom < triggerPoint && sectionBottom > 0) {
-        // Section is leaving viewport - scale up first preview
-        const previewContainer = section.querySelector('.next-preview');
-        if (previewContainer) {
-          const firstPreview = previewContainer.querySelector('.preview-image:first-child');
-          if (firstPreview) {
-            // Calculate scale factor based on how close to transition
-            const progress = 1 - (sectionBottom / triggerPoint);
-            if (progress > 0.3) { // Start effect when 30% into transition zone
-              firstPreview.classList.add('upcoming');
-            } else {
-              firstPreview.classList.remove('upcoming');
-            }
-          }
-        }
+      // Calculate section visibility (0 to 1)
+      // Section is "leaving" when top goes above viewport center
+      const sectionCenter = rect.top + (rect.height / 2);
+      const viewportCenter = windowHeight / 2;
+
+      // Progress from 0 (fully visible) to 1 (leaving viewport)
+      const leaveProgress = Math.max(0, Math.min(1, (viewportCenter - sectionCenter) / (windowHeight * 0.6)));
+
+      // Fade out current section image as it leaves (subtle)
+      if (leaveProgress > 0.3) {
+        const fadeProgress = (leaveProgress - 0.3) / 0.7;
+        const easedProgress = easeInOutCubic(fadeProgress);
+        sectionImage.style.opacity = (1 - easedProgress * 0.6).toString();
+        sectionImage.style.transform = `scale(${1 - easedProgress * 0.05})`;
       } else {
-        // Reset preview scaling
-        const previewContainer = section.querySelector('.next-preview');
-        if (previewContainer) {
-          const firstPreview = previewContainer.querySelector('.preview-image:first-child');
-          if (firstPreview) {
-            firstPreview.classList.remove('upcoming');
-          }
+        sectionImage.style.opacity = '1';
+        sectionImage.style.transform = 'scale(1)';
+      }
+
+      // Handle preview image subtle zoom
+      if (previewContainer && leaveProgress > 0.4) {
+        const firstPreview = previewContainer.querySelector('.preview-image:first-child') as HTMLElement;
+        if (firstPreview) {
+          const zoomProgress = (leaveProgress - 0.4) / 0.6;
+          const easedZoom = easeInOutCubic(zoomProgress);
+
+          // Subtle scale and opacity increase
+          const scale = 1 + (easedZoom * 0.2); // Max 1.2x zoom (subtle)
+          const opacity = 0.5 + (easedZoom * 0.4); // 0.5 to 0.9
+
+          firstPreview.style.transform = `scale(${scale})`;
+          firstPreview.style.opacity = opacity.toString();
+          firstPreview.classList.add('parallax-active');
+        }
+      } else if (previewContainer) {
+        const firstPreview = previewContainer.querySelector('.preview-image:first-child') as HTMLElement;
+        if (firstPreview) {
+          firstPreview.style.transform = 'scale(1)';
+          firstPreview.style.opacity = '0.5';
+          firstPreview.classList.remove('parallax-active');
         }
       }
     });
   }
 
-  // Add scroll listener for preview scaling
-  window.addEventListener('scroll', updatePreviewScaling, { passive: true });
+  // Smooth easing function
+  function easeInOutCubic(t: number): number {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  // Smooth scroll listener with throttle
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateSmoothTransitions();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // Initial call
+  updateSmoothTransitions();
 
   // Hide header on scroll down, show on scroll up or at top
   const header = document.querySelector('.site-header') as HTMLElement;
