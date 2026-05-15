@@ -2,7 +2,9 @@
 import MainLayout from '../../layouts/MainLayout.astro';
 import Header from '../../components/Header.astro';
 import ResponseSection from '../../components/ResponseSection.astro';
+import Footer from '../../components/Footer.astro';
 import artworksData from '../../data/artworks.json';
+import { localize } from '../../utils/i18n';
 
 export function getStaticPaths() {
   return artworksData.map((artwork) => ({
@@ -12,22 +14,22 @@ export function getStaticPaths() {
 }
 
 const { artwork } = Astro.props;
-
-// Get related artworks (exclude current one)
 const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2);
 ---
 
-<MainLayout title={`${artwork.title} - Buwara`} showSplash={true}>
+<MainLayout title={`${localize(artwork.title)} - Buwara`} showSplash={true}>
   <Header artworkNumber={artwork.id} />
+
   <article class="artwork-page">
-    <!-- Image 1 -->
+    <!-- Hero Image with parallax -->
     <section class="hero-image-section">
       <div class="container-narrow">
-        <div class="hero-image-container">
+        <div class="hero-image-container" data-animate="scale-in">
           <img
             src={artwork.image1}
-            alt={artwork.title}
+            alt={localize(artwork.title)}
             class="hero-image"
+            id="heroImage"
           />
         </div>
       </div>
@@ -36,13 +38,15 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     <!-- Title & Subtitle -->
     <header class="artwork-header">
       <div class="container-narrow">
-        <h1 class="artwork-title">
-          {artwork.title}
+        <h1 class="artwork-title" data-animate="fade-up">
+          <span data-lang-en>{localize(artwork.title, 'en')}</span>
+          <span data-lang-id>{localize(artwork.title, 'id')}</span>
         </h1>
 
         {artwork.subtitle && (
-          <p class="artwork-subtitle">
-            {artwork.subtitle}
+          <p class="artwork-subtitle" data-animate="fade-up" data-animate-delay="0.1s">
+            <span data-lang-en>{localize(artwork.subtitle, 'en')}</span>
+            <span data-lang-id>{localize(artwork.subtitle, 'id')}</span>
           </p>
         )}
       </div>
@@ -51,8 +55,9 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     <!-- Paragraph 1 -->
     <section class="article-section">
       <div class="container-narrow">
-        <p class="article-paragraph">
-          {artwork.paragraphs[0]}
+        <p class="article-paragraph" data-animate="fade-up">
+          <span data-lang-en-block>{localize(artwork.paragraphs[0], 'en')}</span>
+          <span data-lang-id-block>{localize(artwork.paragraphs[0], 'id')}</span>
         </p>
       </div>
     </section>
@@ -60,11 +65,12 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     <!-- Image 2 -->
     <section class="content-image-section">
       <div class="container-narrow">
-        <div class="content-image-container">
+        <div class="content-image-container" data-animate="scale-in">
           <img
             src={artwork.image2}
-            alt={`${artwork.title} - Image 2`}
+            alt={`${localize(artwork.title)} - Image 2`}
             class="content-image"
+            loading="lazy"
           />
         </div>
       </div>
@@ -73,8 +79,9 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     <!-- Paragraph 2 -->
     <section class="article-section">
       <div class="container-narrow">
-        <p class="article-paragraph">
-          {artwork.paragraphs[1]}
+        <p class="article-paragraph" data-animate="fade-up">
+          <span data-lang-en-block>{localize(artwork.paragraphs[1], 'en')}</span>
+          <span data-lang-id-block>{localize(artwork.paragraphs[1], 'id')}</span>
         </p>
       </div>
     </section>
@@ -82,8 +89,9 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     <!-- Closing Question -->
     <section class="closing-section">
       <div class="container-narrow">
-        <h3 class="closing-question">
-          {artwork.closingQuestion}
+        <h3 class="closing-question" data-animate="fade-up">
+          <span data-lang-en>{localize(artwork.closingQuestion, 'en')}</span>
+          <span data-lang-id>{localize(artwork.closingQuestion, 'id')}</span>
         </h3>
       </div>
     </section>
@@ -92,9 +100,17 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     <section class="credits-section">
       <div class="container-narrow">
         <div class="credits">
-          <p class="credit-item">Artwork by <strong>{artwork.artist}</strong></p>
-          <p class="credit-item">Article by <strong>{artwork.articleAuthor}</strong></p>
-          <p class="credit-meta">{artwork.location} • {artwork.date}</p>
+          <p class="credit-item">
+            <span data-lang-en>Artwork by</span>
+            <span data-lang-id>Karya seni oleh</span>
+            <strong>{artwork.artist}</strong>
+          </p>
+          <p class="credit-item">
+            <span data-lang-en>Article by</span>
+            <span data-lang-id>Artikel oleh</span>
+            <strong>{artwork.articleAuthor}</strong>
+          </p>
+          <p class="credit-meta">{artwork.location} &bull; {artwork.date}</p>
         </div>
       </div>
     </section>
@@ -106,22 +122,32 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     {relatedArtworks.length > 0 && (
       <section class="related-section">
         <div class="container-narrow">
-          <h2 class="related-title">Read More</h2>
+          <h2 class="related-title">
+            <span data-lang-en>Read More</span>
+            <span data-lang-id>Baca Selengkapnya</span>
+          </h2>
           <div class="related-grid">
-            {relatedArtworks.map((related) => (
-              <a href={`/artwork/${related.id}`} class="related-card">
+            {relatedArtworks.map((related: any) => (
+              <a href={`/artwork/${related.id}`} class="related-card" data-animate="fade-up">
                 <div class="related-image-wrapper">
                   <img
                     src={related.image1}
-                    alt={related.title}
+                    alt={localize(related.title)}
                     class="related-image"
+                    loading="lazy"
                   />
                 </div>
                 <div class="related-content">
                   <p class="related-location">{related.location}</p>
-                  <h3 class="related-card-title">{related.title}</h3>
+                  <h3 class="related-card-title">
+                    <span data-lang-en>{localize(related.title, 'en')}</span>
+                    <span data-lang-id>{localize(related.title, 'id')}</span>
+                  </h3>
                   {related.subtitle && (
-                    <p class="related-subtitle">{related.subtitle}</p>
+                    <p class="related-subtitle">
+                      <span data-lang-en>{localize(related.subtitle, 'en')}</span>
+                      <span data-lang-id>{localize(related.subtitle, 'id')}</span>
+                    </p>
                   )}
                 </div>
               </a>
@@ -131,33 +157,7 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
       </section>
     )}
 
-    <!-- Footer -->
-    <footer class="artwork-footer">
-      <div class="container-narrow">
-        <div class="footer-content">
-          <div class="footer-logo">
-            <img src="/images/logo/buwara logo black.png" alt="Buwara" class="footer-logo-img" />
-          </div>
-          <div class="social-links">
-            <a href="https://instagram.com/buwara" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
-              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-            </a>
-            <a href="https://tiktok.com/@buwara" target="_blank" rel="noopener" class="social-link" aria-label="TikTok">
-              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-              </svg>
-            </a>
-            <a href="https://youtube.com/@buwara" target="_blank" rel="noopener" class="social-link" aria-label="YouTube">
-              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <Footer />
   </article>
 </MainLayout>
 
@@ -180,9 +180,10 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     width: 100%;
     height: auto;
     display: block;
+    will-change: transform;
   }
 
-  /* Header (Title & Subtitle) */
+  /* Header */
   .artwork-header {
     padding: 2rem 0;
   }
@@ -202,7 +203,7 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     font-weight: 400;
   }
 
-  /* Article Sections */
+  /* Article Sections — with left accent border */
   .article-section {
     padding: 1.5rem 0;
   }
@@ -212,6 +213,8 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     line-height: 1.75;
     color: var(--color-text);
     text-align: justify;
+    border-left: 2px solid var(--color-primary);
+    padding-left: 1.25rem;
   }
 
   /* Content Image */
@@ -230,15 +233,15 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     display: block;
   }
 
-  /* Closing Question */
+  /* Closing Question — Forta font, centered */
   .closing-section {
     padding: 3rem 0 2rem;
   }
 
   .closing-question {
+    font-family: 'Forta', sans-serif;
     font-size: 1.25rem;
     font-weight: 500;
-    font-style: italic;
     line-height: 1.5;
     color: var(--color-primary);
     text-align: center;
@@ -297,7 +300,7 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
   }
 
   .related-card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-4px);
   }
 
   .related-image-wrapper {
@@ -313,6 +316,11 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .related-card:hover .related-image {
+    transform: scale(1.03);
   }
 
   .related-content {
@@ -342,55 +350,6 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     line-height: 1.3;
   }
 
-  /* Footer */
-  .artwork-footer {
-    padding: 3rem 0 2rem;
-    border-top: 1px solid var(--color-warm);
-  }
-
-  .footer-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-    text-align: center;
-  }
-
-  .footer-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .footer-logo-img {
-    height: 2rem;
-    width: auto;
-  }
-
-  .social-links {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-  }
-
-  .social-link {
-    color: var(--color-slate);
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .social-link:hover {
-    color: var(--color-primary);
-    transform: translateY(-2px);
-  }
-
-  .social-link svg {
-    width: 24px;
-    height: 24px;
-  }
-
   /* Responsive */
   @media (min-width: 768px) {
     .hero-image-section {
@@ -416,6 +375,7 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     .article-paragraph {
       font-size: 1.125rem;
       line-height: 1.8;
+      padding-left: 1.5rem;
     }
 
     .content-image-section {
@@ -443,7 +403,6 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     }
 
     .related-grid {
-      grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
     }
 
@@ -454,14 +413,26 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     .related-subtitle {
       font-size: 0.8125rem;
     }
-
-    .artwork-footer {
-      padding: 4rem 0 3rem;
-    }
-
-    .footer-content {
-      flex-direction: row;
-      justify-content: space-between;
-    }
   }
 </style>
+
+<script>
+  import '../../scripts/header-scroll.ts';
+
+  // Gentle parallax on hero image
+  const heroImage = document.getElementById('heroImage');
+  if (heroImage) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          const offset = scrollY * 0.15;
+          heroImage.style.transform = `translateY(${offset}px)`;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+</script>

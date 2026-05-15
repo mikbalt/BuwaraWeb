@@ -6,17 +6,19 @@ interface Props {
   title: string;
   description?: string;
   showSplash?: boolean;
+  lang?: 'en' | 'id';
 }
 
 const {
   title,
   description = 'Buwara - we are all wanderers',
-  showSplash = false
+  showSplash = false,
+  lang = 'en'
 } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,13 +28,9 @@ const {
     <!-- Favicon placeholder -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Preload critical fonts -->
+    <link rel="preload" href="/fonts/Forta.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Montserrat/Montserrat-Full-Version/Desktop Fonts/Montserrat/TTF/Montserrat-Regular.ttf" as="font" type="font/ttf" crossorigin />
 
     <!-- Mobile optimization -->
     <meta name="theme-color" content="#e8e4dc" />
@@ -45,5 +43,18 @@ const {
     <main class="min-h-screen">
       <slot />
     </main>
+
+    <!-- Language init + scroll animations -->
+    <script>
+      import '../scripts/scroll-animations.ts';
+
+      // Restore language preference
+      if (typeof window !== 'undefined') {
+        const savedLang = localStorage.getItem('preferredLanguage');
+        if (savedLang && (savedLang === 'en' || savedLang === 'id')) {
+          document.documentElement.lang = savedLang;
+        }
+      }
+    </script>
   </body>
 </html>

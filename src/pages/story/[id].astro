@@ -2,11 +2,13 @@
 import MainLayout from '../../layouts/MainLayout.astro';
 import Header from '../../components/Header.astro';
 import ResponseSection from '../../components/ResponseSection.astro';
+import Footer from '../../components/Footer.astro';
 import storiesData from '../../data/stories.json';
 import journeysData from '../../data/journeys.json';
+import { localize } from '../../utils/i18n';
 
 export function getStaticPaths() {
-  const paths = [];
+  const paths: any[] = [];
 
   journeysData.forEach(journey => {
     journey.stories.forEach(storyMeta => {
@@ -15,8 +17,8 @@ export function getStaticPaths() {
       const story = storyData || {
         id: storyMeta.id,
         code: storyMeta.code,
-        title: storyMeta.title,
-        subtitle: "Story Coming Soon",
+        title: { en: storyMeta.title, id: storyMeta.title },
+        subtitle: { en: "Story Coming Soon", id: "Cerita Segera Hadir" },
         artist: "Artist Name",
         articleAuthor: "Nakula Sadewa",
         location: storyMeta.location,
@@ -26,13 +28,13 @@ export function getStaticPaths() {
         sections: [
           {
             number: "01",
-            title: "Coming Soon",
-            subtitle: storyMeta.location,
+            title: { en: "Coming Soon", id: "Segera Hadir" },
+            subtitle: { en: storyMeta.location, id: storyMeta.location },
             image: "/images/artworks/image1.png",
-            text: "This story is currently being developed. Check back soon for the full narrative."
+            text: { en: "This story is currently being developed. Check back soon for the full narrative.", id: "Cerita ini sedang dalam pengembangan. Kembali lagi nanti untuk narasi lengkapnya." }
           }
         ],
-        closingQuestion: "What stories do you think this place holds?"
+        closingQuestion: { en: "What stories do you think this place holds?", id: "Cerita apa yang menurutmu tersimpan di tempat ini?" }
       };
 
       paths.push({
@@ -47,31 +49,30 @@ export function getStaticPaths() {
 
 const { story, journey } = Astro.props;
 
-// Get related stories from the same journey (exclude current one) - show 3
-const relatedStories = journey.stories.filter(s => s.id !== story.id).slice(0, 3);
+const relatedStories = journey.stories.filter((s: any) => s.id !== story.id).slice(0, 3);
 
-// Format date for display
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
   const day = String(date.getDate()).padStart(2, '0');
   const month = String(date.getMonth() + 1).padStart(2, '0');
   return `${day}.${month}`;
 };
+
+const breadcrumb = `${journey.title} > ${story.code}`;
+const totalSections = story.sections.length;
 ---
 
-<MainLayout title={`${story.title} - ${journey.title} | Buwara`} showSplash={false}>
-  <Header showBurgerMenu={true} />
+<MainLayout title={`${localize(story.title)} - ${journey.title} | Buwara`} showSplash={false}>
+  <Header breadcrumb={breadcrumb} showProgress={true} />
 
   <article class="story-page">
-    <!-- Fixed Scroll Indicator -->
-    <div class="scroll-indicator">
-      <div class="scroll-indicator-inner">
-        {story.sections.map((section, index) => (
-          <div class="indicator-item" data-section={index}>
-            <span class="indicator-number">.{section.number}</span>
-          </div>
-        ))}
-      </div>
+    <!-- Section Progress Dots (right side) -->
+    <div class="progress-dots" id="progressDots">
+      {story.sections.map((section: any, index: number) => (
+        <button class="dot" data-dot={index} aria-label={`Section ${section.number}`}>
+          <span class="dot-number">{section.number}</span>
+        </button>
+      ))}
     </div>
 
     <!-- Publish Date (Top Right) -->
@@ -80,196 +81,175 @@ const formatDate = (dateString: string) => {
       <span class="publish-year">{story.year}</span>
     </div>
 
-    <!-- Story Header -->
-    <header class="story-header">
-      <div class="container">
-        <div class="header-badges">
-          <a href={`/journey/${journey.id}`} class="journey-badge">
-            {journey.title} - {journey.subtitle}
-          </a>
-          <p class="story-code">{story.code}</p>
-        </div>
+    <!-- Snap Container -->
+    <div class="story-snap-container" id="storySnapContainer">
+      <!-- Story Header Section (snap) -->
+      <section class="snap-section snap-header">
+        <div class="container">
+          <div class="header-badges" data-animate="fade-up">
+            <a href={`/journey/${journey.id}`} class="journey-badge">
+              {journey.title} - {journey.subtitle}
+            </a>
+            <p class="story-code-badge">{story.code}</p>
+          </div>
 
-        <div class="header-content">
-          <div class="header-left">
-            <h1 class="story-title">{story.title}</h1>
+          <div class="header-content" data-animate="fade-up" data-animate-delay="0.15s">
+            <h1 class="story-title">
+              <span data-lang-en>{localize(story.title, 'en')}</span>
+              <span data-lang-id>{localize(story.title, 'id')}</span>
+            </h1>
             {story.subtitle && (
-              <p class="story-subtitle">{story.subtitle}</p>
+              <p class="story-subtitle">
+                <span data-lang-en>{localize(story.subtitle, 'en')}</span>
+                <span data-lang-id>{localize(story.subtitle, 'id')}</span>
+              </p>
             )}
           </div>
         </div>
-      </div>
-    </header>
+      </section>
 
-    <!-- Story Sections -->
-    <div class="story-sections">
-      {story.sections.map((section, index) => (
-        <section class="story-section" data-section-index={index}>
-          <div class="container">
-            <div class="section-content">
-              <!-- Section Image (Left) -->
-              <div class="section-image-wrapper">
-                <img
-                  src={section.image}
-                  alt={section.title}
-                  class="section-image"
-                  data-section-image={index}
-                />
-              </div>
+      <!-- Story Sections (each = 1 snap viewport) -->
+      {story.sections.map((section: any, index: number) => (
+        <section class="snap-section story-section" data-section-index={index}>
+          <div class="snap-section-inner">
+            <!-- Image area -->
+            <div class="section-image-area" data-animate="scale-in">
+              <img
+                src={section.image}
+                alt={localize(section.title)}
+                class="section-image"
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+            </div>
 
-              <!-- Section Text (Right) -->
-              <div class="section-text-wrapper">
-                <h2 class="section-title">{section.title}</h2>
-                <p class="section-subtitle">{section.subtitle}</p>
-                <p class="section-text">{section.text}</p>
-
-                <!-- Preview Remaining Section Images -->
-                {index < story.sections.length - 1 && (
-                  <div class="next-preview" data-preview-container={index}>
-                    {story.sections.slice(index + 1).map((nextSection, previewIndex) => (
-                      <img
-                        src={nextSection.image}
-                        alt={nextSection.title}
-                        class="preview-image"
-                        data-preview-index={previewIndex}
-                        data-parent-section={index}
-                        data-target-section={index + 1 + previewIndex}
-                      />
-                    ))}
-                  </div>
-                )}
+            <!-- Text area -->
+            <div class="section-text-area">
+              <h2 class="section-title" data-animate="fade-up">
+                <span data-lang-en>{localize(section.title, 'en')}</span>
+                <span data-lang-id>{localize(section.title, 'id')}</span>
+              </h2>
+              <p class="section-subtitle">
+                <span data-lang-en>{localize(section.subtitle, 'en')}</span>
+                <span data-lang-id>{localize(section.subtitle, 'id')}</span>
+              </p>
+              <div class="section-text" data-animate="fade-in" data-animate-delay="0.2s">
+                <p data-lang-en-block>{localize(section.text, 'en')}</p>
+                <p data-lang-id-block>{localize(section.text, 'id')}</p>
               </div>
             </div>
           </div>
         </section>
       ))}
-    </div>
 
-    <!-- Closing Question -->
-    <section class="closing-section">
-      <div class="container">
-        <h3 class="closing-question">
-          {story.closingQuestion}
-        </h3>
-      </div>
-    </section>
-
-    <!-- Credits -->
-    <section class="credits-section">
-      <div class="container">
-        <div class="credits">
-          <p class="credit-item">Artwork by <strong>{story.artist}</strong></p>
-          <p class="credit-item">Article by <strong>{story.articleAuthor}</strong></p>
-          <p class="credit-meta">{story.location} • {story.year}</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Response Section -->
-    <ResponseSection />
-
-    <!-- Related Stories -->
-    {relatedStories.length > 0 && (
-      <section class="related-section">
+      <!-- Closing Question (snap) -->
+      <section class="snap-section closing-section">
         <div class="container">
-          <h2 class="related-title">More from {journey.title}</h2>
-          <div class="related-grid">
-            {relatedStories.map((related) => (
-              <a href={`/story/${related.id}`} class="related-card">
-                <div class="related-pattern-wrapper">
-                  <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="related-pattern">
-                    {related.pattern === 'pattern1' && (
-                      <>
-                        <rect x="50" y="30" width="20" height="60" fill="currentColor"/>
-                        <rect x="30" y="50" width="60" height="20" fill="currentColor"/>
-                        <rect x="42" y="42" width="36" height="36" fill="currentColor"/>
-                      </>
-                    )}
-                    {related.pattern === 'pattern2' && (
-                      <>
-                        <path d="M60 30 L90 60 L60 90 L30 60 Z" fill="currentColor"/>
-                        <rect x="52" y="52" width="16" height="16" fill="var(--color-slate)"/>
-                      </>
-                    )}
-                    {related.pattern === 'pattern3' && (
-                      <path d="M60 35 L67 52 L85 52 L71 63 L77 80 L60 69 L43 80 L49 63 L35 52 L53 52 Z" fill="currentColor"/>
-                    )}
-                    {related.pattern === 'pattern4' && (
-                      <>
-                        <rect x="35" y="35" width="20" height="20" fill="currentColor"/>
-                        <rect x="65" y="35" width="20" height="20" fill="currentColor"/>
-                        <rect x="35" y="65" width="20" height="20" fill="currentColor"/>
-                        <rect x="65" y="65" width="20" height="20" fill="currentColor"/>
-                        <rect x="50" y="50" width="20" height="20" fill="currentColor"/>
-                      </>
-                    )}
-                    {related.pattern === 'pattern5' && (
-                      <>
-                        <rect x="52" y="30" width="16" height="25" fill="currentColor"/>
-                        <rect x="52" y="65" width="16" height="25" fill="currentColor"/>
-                        <rect x="30" y="52" width="25" height="16" fill="currentColor"/>
-                        <rect x="65" y="52" width="25" height="16" fill="currentColor"/>
-                        <circle cx="60" cy="60" r="12" fill="currentColor"/>
-                      </>
-                    )}
-                    {related.pattern === 'pattern6' && (
-                      <>
-                        <path d="M60 32 L78 42 L78 62 L60 72 L42 62 L42 42 Z" fill="currentColor"/>
-                        <circle cx="60" cy="50" r="6" fill="var(--color-slate)"/>
-                      </>
-                    )}
-                  </svg>
-                </div>
-                <div class="related-content">
-                  <p class="related-code">{related.code}</p>
-                  <h3 class="related-card-title">{related.title}</h3>
-                  <p class="related-location">{related.location}</p>
-                </div>
-              </a>
-            ))}
-          </div>
+          <h3 class="closing-question" data-animate="fade-up">
+            <span data-lang-en>{localize(story.closingQuestion, 'en')}</span>
+            <span data-lang-id>{localize(story.closingQuestion, 'id')}</span>
+          </h3>
         </div>
       </section>
-    )}
 
-    <!-- Footer -->
-    <footer class="story-footer">
-      <div class="container">
-        <div class="footer-content">
-          <div class="footer-logo">
-            <img src="/images/logo/buwara logo black.png" alt="Buwara" class="footer-logo-img" />
+      <!-- Non-snap bottom content -->
+      <div class="story-bottom">
+        <!-- Credits -->
+        <section class="credits-section">
+          <div class="container">
+            <div class="credits">
+              <p class="credit-item">
+                <span data-lang-en>Artwork by</span>
+                <span data-lang-id>Karya seni oleh</span>
+                <strong>{story.artist}</strong>
+              </p>
+              <p class="credit-item">
+                <span data-lang-en>Article by</span>
+                <span data-lang-id>Artikel oleh</span>
+                <strong>{story.articleAuthor}</strong>
+              </p>
+              <p class="credit-meta">{story.location} &bull; {story.year}</p>
+            </div>
           </div>
-          <div class="social-links">
-            <a href="https://instagram.com/buwara" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
-              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-            </a>
-            <a href="https://tiktok.com/@buwara" target="_blank" rel="noopener" class="social-link" aria-label="TikTok">
-              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-              </svg>
-            </a>
-            <a href="https://youtube.com/@buwara" target="_blank" rel="noopener" class="social-link" aria-label="YouTube">
-              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
+        </section>
+
+        <!-- Response Section -->
+        <ResponseSection />
+
+        <!-- Related Stories -->
+        {relatedStories.length > 0 && (
+          <section class="related-section">
+            <div class="container">
+              <h2 class="related-title">
+                <span data-lang-en>More from {journey.title}</span>
+                <span data-lang-id>Lainnya dari {journey.title}</span>
+              </h2>
+              <div class="related-grid">
+                {relatedStories.map((related: any) => (
+                  <a href={`/story/${related.id}`} class="related-card" data-animate="fade-up">
+                    <div class="related-pattern-wrapper">
+                      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="related-pattern">
+                        {related.pattern === 'pattern1' && (
+                          <>
+                            <rect x="50" y="30" width="20" height="60" fill="currentColor"/>
+                            <rect x="30" y="50" width="60" height="20" fill="currentColor"/>
+                            <rect x="42" y="42" width="36" height="36" fill="currentColor"/>
+                          </>
+                        )}
+                        {related.pattern === 'pattern2' && (
+                          <>
+                            <path d="M60 30 L90 60 L60 90 L30 60 Z" fill="currentColor"/>
+                            <rect x="52" y="52" width="16" height="16" fill="var(--color-slate)"/>
+                          </>
+                        )}
+                        {related.pattern === 'pattern3' && (
+                          <path d="M60 35 L67 52 L85 52 L71 63 L77 80 L60 69 L43 80 L49 63 L35 52 L53 52 Z" fill="currentColor"/>
+                        )}
+                        {related.pattern === 'pattern4' && (
+                          <>
+                            <rect x="35" y="35" width="20" height="20" fill="currentColor"/>
+                            <rect x="65" y="35" width="20" height="20" fill="currentColor"/>
+                            <rect x="35" y="65" width="20" height="20" fill="currentColor"/>
+                            <rect x="65" y="65" width="20" height="20" fill="currentColor"/>
+                            <rect x="50" y="50" width="20" height="20" fill="currentColor"/>
+                          </>
+                        )}
+                        {related.pattern === 'pattern5' && (
+                          <>
+                            <rect x="52" y="30" width="16" height="25" fill="currentColor"/>
+                            <rect x="52" y="65" width="16" height="25" fill="currentColor"/>
+                            <rect x="30" y="52" width="25" height="16" fill="currentColor"/>
+                            <rect x="65" y="52" width="25" height="16" fill="currentColor"/>
+                            <circle cx="60" cy="60" r="12" fill="currentColor"/>
+                          </>
+                        )}
+                        {related.pattern === 'pattern6' && (
+                          <>
+                            <path d="M60 32 L78 42 L78 62 L60 72 L42 62 L42 42 Z" fill="currentColor"/>
+                            <circle cx="60" cy="50" r="6" fill="var(--color-slate)"/>
+                          </>
+                        )}
+                      </svg>
+                    </div>
+                    <div class="related-content">
+                      <p class="related-code">{related.code}</p>
+                      <h3 class="related-card-title">{related.title}</h3>
+                      <p class="related-location">{related.location}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <Footer />
       </div>
-    </footer>
+    </div>
   </article>
 </MainLayout>
 
 <style>
-  html {
-    scroll-behavior: smooth;
-  }
-
   .story-page {
-    min-height: 100vh;
-    padding-top: 7.5rem;
     position: relative;
   }
 
@@ -279,99 +259,40 @@ const formatDate = (dateString: string) => {
     padding: 0 1rem;
   }
 
-  /* Publish Date (Top Right) */
-  .publish-date {
-    position: fixed;
-    top: 6rem;
-    right: 1rem;
-    z-index: 99;
+  /* Snap Container */
+  .story-snap-container {
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    height: 100vh;
+    height: 100dvh;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Non-snap bottom content */
+  .story-bottom {
+    scroll-snap-align: none;
+  }
+
+  /* Header snap section */
+  .snap-header {
+    padding: 5rem 0 2rem;
     align-items: flex-end;
-    gap: 0.125rem;
-  }
-
-  .publish-day {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: var(--color-primary);
-    letter-spacing: 0.05em;
-  }
-
-  .publish-year {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.5625rem;
-    font-weight: 400;
-    color: var(--color-slate);
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-  }
-
-  /* Fixed Scroll Indicator */
-  .scroll-indicator {
-    position: fixed;
-    right: 1rem;
-    top: 55%;
-    transform: translateY(-50%);
-    z-index: 100;
-  }
-
-  .scroll-indicator-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.75rem;
-  }
-
-  .indicator-item {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--color-warm);
-    letter-spacing: 0.05em;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
-    opacity: 0.5;
-    transform: translateX(0);
-  }
-
-  /* Past sections - fade out and move away */
-  .indicator-item.past {
-    opacity: 0.2;
-    transform: translateX(15px);
-    font-size: 0.625rem;
-    filter: blur(1px);
-  }
-
-  /* Active section - prominent */
-  .indicator-item.active {
-    color: var(--color-primary);
-    font-size: 1rem;
-    opacity: 1;
-    transform: translateX(-5px) scale(1.1);
-    font-weight: 700;
-    filter: blur(0);
-  }
-
-  /* Future sections - normal */
-  .indicator-item.future {
-    opacity: 0.6;
-    transform: translateX(5px);
-    font-size: 0.75rem;
-    filter: blur(0);
-  }
-
-  .indicator-number {
-    display: block;
-  }
-
-  /* Story Header */
-  .story-header {
-    padding: 0.75rem 0 1.5rem;
-    border-bottom: 1px solid var(--color-warm);
-    margin-bottom: 2rem;
-    min-height: auto;
+    padding-bottom: 15vh;
   }
 
   .header-badges {
@@ -402,33 +323,21 @@ const formatDate = (dateString: string) => {
     color: var(--color-background);
   }
 
-  .story-code {
+  .story-code-badge {
     font-family: 'Montserrat', sans-serif;
     font-size: 0.625rem;
     font-weight: 700;
     color: var(--color-primary);
     letter-spacing: 0.05em;
     padding: 0.375rem 0.75rem;
-    background-color: transparent;
     border: 1px solid var(--color-primary);
     border-radius: 0.25rem;
     text-transform: uppercase;
   }
 
-  .header-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 2rem;
-  }
-
-  .header-left {
-    flex: 1;
-  }
-
   .story-title {
     font-family: 'Forta', sans-serif;
-    font-size: 1.375rem;
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.25;
     color: var(--color-primary);
@@ -439,56 +348,44 @@ const formatDate = (dateString: string) => {
 
   .story-subtitle {
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 400;
     color: var(--color-slate);
     line-height: 1.4;
   }
 
-  /* Story Sections */
-  .story-sections {
-    margin-bottom: 4rem;
-  }
-
+  /* Story Section (snap) */
   .story-section {
-    margin-bottom: 8rem;
-    min-height: 100vh;
+    padding: 1rem;
+  }
+
+  .snap-section-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
-    align-items: center;
-    padding-top: 0.5rem;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 4.5rem 0 2rem;
+    max-height: 100dvh;
+    overflow-y: auto;
   }
 
-  .section-content {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .section-image-wrapper {
-    width: 75%;
-    max-width: 280px;
-    overflow: hidden;
-    position: relative;
-    z-index: 10;
+  .section-image-area {
+    width: 70%;
+    max-width: 260px;
+    flex-shrink: 0;
   }
 
   .section-image {
     width: 100%;
     height: auto;
     display: block;
-    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: opacity, transform;
   }
 
-  .section-image.fading {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-
-  .section-text-wrapper {
-    display: flex;
-    flex-direction: column;
-    max-width: 85%;
+  .section-text-area {
+    flex: 1;
+    min-width: 0;
   }
 
   .section-title {
@@ -496,7 +393,7 @@ const formatDate = (dateString: string) => {
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--color-primary);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.25rem;
     text-transform: uppercase;
     letter-spacing: 0.02em;
   }
@@ -506,7 +403,7 @@ const formatDate = (dateString: string) => {
     font-size: 0.6875rem;
     font-weight: 500;
     color: var(--color-slate);
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
   }
 
   .section-text {
@@ -515,88 +412,122 @@ const formatDate = (dateString: string) => {
     line-height: 1.65;
     color: var(--color-text);
     text-align: justify;
-    margin-bottom: 1.75rem;
   }
 
-  /* Preview Remaining Sections */
-  .next-preview {
-    margin-top: auto;
-    padding-top: 2rem;
+  .section-text p {
+    white-space: pre-line;
+  }
+
+  /* Progress Dots */
+  .progress-dots {
+    position: fixed;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
-    position: relative;
-    z-index: 20;
+    gap: 0.75rem;
   }
 
-  .preview-image {
-    width: 110px;
-    height: auto;
-    display: block;
-    opacity: 0;
-    border-radius: 0.25rem;
-    animation: fadeInSubtle 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    transform-origin: center;
-    will-change: transform, opacity;
-    position: relative;
+  .dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-warm);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0;
   }
 
-  .preview-image:nth-child(1) {
-    animation-delay: 0.2s;
+  .dot-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.5rem;
+    font-weight: 700;
+    color: var(--color-warm);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .preview-image:nth-child(2) {
-    animation-delay: 0.4s;
+  /* Past dots - filled */
+  .dot.past {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
   }
 
-  .preview-image:nth-child(3) {
-    animation-delay: 0.6s;
+  .dot.past .dot-number {
+    color: transparent;
+    font-size: 0;
   }
 
-  .preview-image:nth-child(4) {
-    animation-delay: 0.8s;
+  /* Active dot - ring with number */
+  .dot.active {
+    border-color: var(--color-primary);
+    border-width: 2px;
+    transform: scale(1.2);
   }
 
-  .preview-image:nth-child(5) {
-    animation-delay: 1s;
+  .dot.active .dot-number {
+    color: var(--color-primary);
+    font-size: 0.5625rem;
   }
 
-  /* Subtle parallax zooming */
-  .preview-image.parallax-active {
-    opacity: 0.85;
-    transform: scale(1.15);
+  /* Future dots - ring only */
+  .dot.future {
+    border-color: var(--color-warm);
   }
 
-  .preview-image:hover {
-    opacity: 1;
-    transform: scale(1.08);
+  .dot.future .dot-number {
+    color: var(--color-warm);
   }
 
-  @keyframes fadeInSubtle {
-    0% {
-      opacity: 0;
-      transform: translateY(10px) scale(0.95);
-    }
-    100% {
-      opacity: 0.5;
-      transform: translateY(0) scale(1);
-    }
+  /* Publish Date */
+  .publish-date {
+    position: fixed;
+    top: 5.5rem;
+    right: 1rem;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.125rem;
   }
 
-  /* Closing Question */
+  .publish-day {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    letter-spacing: 0.05em;
+  }
+
+  .publish-year {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.5625rem;
+    font-weight: 400;
+    color: var(--color-slate);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Closing section */
   .closing-section {
-    padding: 3rem 0 2rem;
+    padding: 2rem 1rem;
   }
 
   .closing-question {
-    font-size: 1.125rem;
+    font-family: 'Forta', sans-serif;
+    font-size: 1.25rem;
     font-weight: 500;
-    font-style: italic;
     line-height: 1.5;
     color: var(--color-primary);
     text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
   }
 
   /* Credits */
@@ -674,10 +605,6 @@ const formatDate = (dateString: string) => {
     color: var(--color-warm);
   }
 
-  .related-content {
-    padding: 0;
-  }
-
   .related-code {
     font-family: 'Montserrat', sans-serif;
     font-size: 0.625rem;
@@ -703,149 +630,32 @@ const formatDate = (dateString: string) => {
     line-height: 1.3;
   }
 
-  /* Footer */
-  .story-footer {
-    padding: 3rem 0 2rem;
-    border-top: 1px solid var(--color-warm);
-  }
-
-  .footer-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-    text-align: center;
-  }
-
-  .footer-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .footer-logo-img {
-    height: 2rem;
-    width: auto;
-  }
-
-  .social-links {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-  }
-
-  .social-link {
-    color: var(--color-slate);
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .social-link:hover {
-    color: var(--color-primary);
-    transform: translateY(-2px);
-  }
-
-  .social-link svg {
-    width: 24px;
-    height: 24px;
-  }
-
-  /* Responsive - Tablet & Desktop */
+  /* Responsive */
   @media (min-width: 768px) {
-    .story-page {
-      padding-top: 6.5rem;
+    .snap-section-inner {
+      flex-direction: row;
+      gap: 3rem;
+      align-items: flex-start;
+      padding: 5rem 2rem 2rem;
     }
 
-    .container {
-      padding: 0 3rem;
+    .section-image-area {
+      width: 35%;
+      max-width: none;
+      position: sticky;
+      top: 5rem;
     }
 
-    .scroll-indicator {
-      right: 2rem;
-      top: 50%;
-    }
-
-    .indicator-item.past {
-      transform: translateX(20px);
-      font-size: 0.6875rem;
-    }
-
-    .indicator-item.active {
-      font-size: 1.125rem;
-      transform: translateX(-8px) scale(1.15);
-    }
-
-    .indicator-item.future {
-      transform: translateX(8px);
-      font-size: 0.8125rem;
-    }
-
-    .publish-date {
-      top: 7rem;
-      right: 2rem;
-    }
-
-    .publish-day {
-      font-size: 0.875rem;
-    }
-
-    .publish-year {
-      font-size: 0.75rem;
-    }
-
-    .story-header {
-      padding: 1rem 0 2rem;
-      margin-bottom: 3rem;
-    }
-
-    .story-section {
-      margin-bottom: 10rem;
-      padding-top: 0;
-    }
-
-    .header-badges {
-      gap: 1rem;
-    }
-
-    .journey-badge {
-      font-size: 0.6875rem;
-    }
-
-    .story-code {
-      font-size: 0.6875rem;
+    .section-text-area {
+      flex: 1;
     }
 
     .story-title {
       font-size: 2rem;
     }
 
-    .story-subtitle {
-      font-size: 1rem;
-    }
-
-    .section-content {
-      grid-template-columns: 35% 1fr;
-      gap: 3rem;
-      align-items: flex-start;
-    }
-
-    .section-image-wrapper {
-      width: 100%;
-      max-width: none;
-    }
-
-    .section-text-wrapper {
-      max-width: none;
-    }
-
     .section-title {
       font-size: 1.5rem;
-    }
-
-    .section-subtitle {
-      font-size: 0.875rem;
     }
 
     .section-text {
@@ -853,70 +663,36 @@ const formatDate = (dateString: string) => {
       line-height: 1.8;
     }
 
-    .section-image-wrapper {
-      width: 100%;
-      max-width: none;
-    }
-
-    .next-preview {
-      flex-direction: column;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    .preview-image {
-      width: 130px;
-    }
-
     .closing-question {
       font-size: 1.5rem;
+    }
+
+    .progress-dots {
+      right: 2rem;
+    }
+
+    .publish-date {
+      top: 6.5rem;
+      right: 2rem;
+    }
+
+    .container {
+      padding: 0 2rem;
     }
 
     .related-grid {
       gap: 1.5rem;
     }
-
-    .related-card-title {
-      font-size: 0.875rem;
-    }
-
-    .related-location {
-      font-size: 0.6875rem;
-    }
-
-    .footer-content {
-      flex-direction: row;
-      justify-content: space-between;
-    }
   }
 
   @media (min-width: 1024px) {
-    .story-page {
-      padding-top: 7rem;
-    }
-
-    .section-content {
-      grid-template-columns: 40% 1fr;
+    .snap-section-inner {
       gap: 4rem;
+      padding: 6rem 3rem 2rem;
     }
 
-    .header-badges {
-      gap: 1.25rem;
-    }
-
-    .journey-badge {
-      font-size: 0.75rem;
-      padding: 0.5rem 1rem;
-    }
-
-    .story-code {
-      font-size: 0.75rem;
-      padding: 0.5rem 1rem;
-    }
-
-    .story-header {
-      padding: 1.5rem 0 2rem;
-      margin-bottom: 3.5rem;
+    .section-image-area {
+      width: 40%;
     }
 
     .story-title {
@@ -927,204 +703,67 @@ const formatDate = (dateString: string) => {
       font-size: 1.75rem;
     }
 
-    .publish-date {
-      top: 7.5rem;
+    .progress-dots {
       right: 3rem;
     }
 
-    .story-section {
-      margin-bottom: 12rem;
-    }
-
-    .publish-day {
-      font-size: 1rem;
-    }
-
-    .next-preview {
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .preview-image {
-      width: 150px;
-    }
-
-    /* More dramatic indicator movement on desktop */
-    .indicator-item.past {
-      transform: translateX(25px);
-      opacity: 0.15;
-    }
-
-    .indicator-item.active {
-      font-size: 1.25rem;
-      transform: translateX(-10px) scale(1.2);
-    }
-
-    .indicator-item.future {
-      transform: translateX(10px);
+    .publish-date {
+      top: 7rem;
+      right: 3rem;
     }
   }
 </style>
 
 <script>
-  // Scroll indicator highlighting
-  const sections = document.querySelectorAll('.story-section');
-  const indicators = document.querySelectorAll('.indicator-item');
+  import '../../scripts/header-scroll.ts';
 
-  const observerOptions = {
-    root: null,
-    rootMargin: '-40% 0px -40% 0px',
-    threshold: 0
-  };
+  // Scroll indicator / progress dots
+  const snapContainer = document.getElementById('storySnapContainer');
+  const dots = document.querySelectorAll('.dot');
+  const storySections = document.querySelectorAll('.story-section');
+  const progressBar = document.getElementById('header-progress-bar');
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const sectionIndex = parseInt(entry.target.getAttribute('data-section-index') || '0');
+  if (snapContainer && storySections.length > 0) {
+    const observerOptions = {
+      root: snapContainer,
+      rootMargin: '-40% 0px -40% 0px',
+      threshold: 0
+    };
 
-        // Update all indicators based on their position relative to current section
-        indicators.forEach((ind, index) => {
-          // Remove all state classes
-          ind.classList.remove('past', 'active', 'future');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const idx = parseInt(entry.target.getAttribute('data-section-index') || '0');
 
-          // Add appropriate class based on position
-          if (index < sectionIndex) {
-            ind.classList.add('past');
-          } else if (index === sectionIndex) {
-            ind.classList.add('active');
-          } else {
-            ind.classList.add('future');
+          dots.forEach((dot, i) => {
+            dot.classList.remove('past', 'active', 'future');
+            if (i < idx) dot.classList.add('past');
+            else if (i === idx) dot.classList.add('active');
+            else dot.classList.add('future');
+          });
+
+          // Update progress bar
+          if (progressBar) {
+            const progress = ((idx + 1) / storySections.length) * 100;
+            progressBar.style.width = `${progress}%`;
           }
-        });
-      }
-    });
-  }, observerOptions);
-
-  sections.forEach(section => {
-    observer.observe(section);
-  });
-
-  // Initialize indicator states (first one active, rest are future)
-  if (indicators.length > 0) {
-    indicators[0].classList.add('active');
-    indicators.forEach((ind, index) => {
-      if (index > 0) {
-        ind.classList.add('future');
-      }
-    });
-  }
-
-  // Click on indicator to scroll to section (smooth, no snap)
-  indicators.forEach((indicator, index) => {
-    indicator.addEventListener('click', () => {
-      sections[index]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  });
-
-  // Smooth crossfade and subtle parallax effect
-  function updateSmoothTransitions() {
-    const windowHeight = window.innerHeight;
-
-    sections.forEach((section, sectionIndex) => {
-      const rect = section.getBoundingClientRect();
-      const sectionImage = section.querySelector('.section-image') as HTMLElement;
-      const previewContainer = section.querySelector('.next-preview');
-
-      if (!sectionImage) return;
-
-      // Calculate section visibility (0 to 1)
-      // Section is "leaving" when top goes above viewport center
-      const sectionCenter = rect.top + (rect.height / 2);
-      const viewportCenter = windowHeight / 2;
-
-      // Progress from 0 (fully visible) to 1 (leaving viewport)
-      const leaveProgress = Math.max(0, Math.min(1, (viewportCenter - sectionCenter) / (windowHeight * 0.6)));
-
-      // Fade out current section image as it leaves (subtle)
-      if (leaveProgress > 0.3) {
-        const fadeProgress = (leaveProgress - 0.3) / 0.7;
-        const easedProgress = easeInOutCubic(fadeProgress);
-        sectionImage.style.opacity = (1 - easedProgress * 0.6).toString();
-        sectionImage.style.transform = `scale(${1 - easedProgress * 0.05})`;
-      } else {
-        sectionImage.style.opacity = '1';
-        sectionImage.style.transform = 'scale(1)';
-      }
-
-      // Handle preview image subtle zoom
-      if (previewContainer && leaveProgress > 0.4) {
-        const firstPreview = previewContainer.querySelector('.preview-image:first-child') as HTMLElement;
-        if (firstPreview) {
-          const zoomProgress = (leaveProgress - 0.4) / 0.6;
-          const easedZoom = easeInOutCubic(zoomProgress);
-
-          // Subtle scale and opacity increase
-          const scale = 1 + (easedZoom * 0.2); // Max 1.2x zoom (subtle)
-          const opacity = 0.5 + (easedZoom * 0.4); // 0.5 to 0.9
-
-          firstPreview.style.transform = `scale(${scale})`;
-          firstPreview.style.opacity = opacity.toString();
-          firstPreview.classList.add('parallax-active');
         }
-      } else if (previewContainer) {
-        const firstPreview = previewContainer.querySelector('.preview-image:first-child') as HTMLElement;
-        if (firstPreview) {
-          firstPreview.style.transform = 'scale(1)';
-          firstPreview.style.opacity = '0.5';
-          firstPreview.classList.remove('parallax-active');
-        }
-      }
-    });
-  }
-
-  // Smooth easing function
-  function easeInOutCubic(t: number): number {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-
-  // Smooth scroll listener with throttle
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        updateSmoothTransitions();
-        ticking = false;
       });
-      ticking = true;
-    }
-  }, { passive: true });
+    }, observerOptions);
 
-  // Initial call
-  updateSmoothTransitions();
+    storySections.forEach(section => observer.observe(section));
 
-  // Hide header on scroll down, show on scroll up or at top
-  const header = document.querySelector('.site-header') as HTMLElement;
-  let lastScrollTop = 0;
+    // Init dots
+    dots.forEach((dot, i) => {
+      if (i === 0) dot.classList.add('active');
+      else dot.classList.add('future');
+    });
 
-  if (header) {
-    // Ensure header is visible on initial load
-    header.style.opacity = '1';
-    header.style.transform = 'translateY(0)';
-    header.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-      if (scrollTop <= 100) {
-        header.style.opacity = '1';
-        header.style.transform = 'translateY(0)';
-      } else {
-        if (scrollTop > lastScrollTop) {
-          header.style.opacity = '0';
-          header.style.transform = 'translateY(-100%)';
-        } else {
-          header.style.opacity = '1';
-          header.style.transform = 'translateY(0)';
-        }
-      }
-
-      lastScrollTop = scrollTop;
-    }, { passive: true });
+    // Click dot to scroll
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        storySections[index]?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
   }
 </script>

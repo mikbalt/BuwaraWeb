@@ -1,14 +1,17 @@
 ---
-// Universal header component with dark section detection and language toggle
+// Unified header component with dark section detection, burger menu, and language toggle
 interface Props {
+  variant?: 'default' | 'intro';
   artworkNumber?: string;
-  showBurgerMenu?: boolean;
+  breadcrumb?: string;
+  showProgress?: boolean;
 }
 
-const { artworkNumber, showBurgerMenu = false } = Astro.props;
+const { variant = 'default', artworkNumber, breadcrumb, showProgress = false } = Astro.props;
+const isIntro = variant === 'intro';
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { 'site-header--intro': isIntro }]}>
   <div class="header-container">
     <a href="/" class="brand-text">Buwara</a>
     <a href="/" class="logo-link">
@@ -23,9 +26,10 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
         class="logo-image logo-white"
       />
     </a>
-    {artworkNumber ? (
-      <span class="artwork-number">{artworkNumber}</span>
-    ) : showBurgerMenu ? (
+    <div class="header-right">
+      {artworkNumber && (
+        <span class="artwork-number">{artworkNumber}</span>
+      )}
       <button class="burger-menu" aria-label="Menu" id="burger-menu-btn">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -33,30 +37,46 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
-    ) : (
-      <div class="language-toggle">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <span class="lang-divider">|</span>
-        <button class="lang-btn" data-lang="id">ID</button>
-      </div>
-    )}
+    </div>
   </div>
+
+  {showProgress && (
+    <div class="header-progress" id="header-progress">
+      <div class="header-progress-bar" id="header-progress-bar"></div>
+    </div>
+  )}
+
+  {breadcrumb && (
+    <div class="header-breadcrumb">
+      <span class="breadcrumb-text">{breadcrumb}</span>
+    </div>
+  )}
 </header>
 
-{showBurgerMenu && (
-  <div class="floating-menu" id="floating-menu">
-    <nav class="floating-menu-nav">
-      <a href="/intro" class="floating-menu-item">Intro</a>
-      <a href="#contact" class="floating-menu-item">Contact</a>
-      <div class="floating-menu-divider"></div>
-      <div class="floating-menu-language">
-        <button class="floating-lang-btn active" data-lang="en">EN</button>
-        <span class="floating-lang-divider">|</span>
-        <button class="floating-lang-btn" data-lang="id">ID</button>
-      </div>
-    </nav>
-  </div>
-)}
+<!-- Floating Menu -->
+<div class="floating-menu" id="floating-menu">
+  <nav class="floating-menu-nav">
+    <a href="/" class="floating-menu-item">
+      <span data-lang-en>Home</span>
+      <span data-lang-id>Beranda</span>
+    </a>
+    <a href="/intro" class="floating-menu-item">Intro</a>
+    <a href="/journey/journey-01" class="floating-menu-item">
+      <span data-lang-en>Journey 01 - Past & Present</span>
+      <span data-lang-id>Journey 01 - Masa Lalu & Kini</span>
+    </a>
+    <a href="/journey/journey-02" class="floating-menu-item">
+      <span data-lang-en>Journey 02 - Future</span>
+      <span data-lang-id>Journey 02 - Masa Depan</span>
+    </a>
+    <div class="floating-menu-divider"></div>
+    <div class="floating-menu-language">
+      <button class="floating-lang-btn active" data-lang="en">EN</button>
+      <span class="floating-lang-divider">|</span>
+      <button class="floating-lang-btn" data-lang="id">ID</button>
+    </div>
+  </nav>
+</div>
 
 <!-- Spacer to prevent content from going under fixed header -->
 <div class="header-spacer"></div>
@@ -70,6 +90,10 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
     z-index: 40;
     background-color: transparent;
     transition: all 0.3s ease;
+  }
+
+  .site-header--intro {
+    background-color: #e8e4dc;
   }
 
   /* Dark section - black background */
@@ -131,7 +155,7 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
     transition: opacity 0.3s ease;
   }
 
-  .logo-black {
+  .logo-blue {
     opacity: 1;
   }
 
@@ -143,7 +167,7 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
   }
 
   /* Show white logo on dark section */
-  .site-header.dark-section .logo-black {
+  .site-header.dark-section .logo-blue {
     opacity: 0;
   }
 
@@ -151,66 +175,22 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
     opacity: 1;
   }
 
-  /* Artwork number (for artwork detail pages) */
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 10;
+    position: relative;
+  }
+
+  /* Artwork number */
   .artwork-number {
     font-family: 'Forta', sans-serif;
     font-size: 1rem;
     color: var(--color-text-secondary);
-    z-index: 10;
-    position: relative;
   }
 
-  /* Language toggle (for intro/home pages - when NOT showing burger menu) */
-  .language-toggle {
-    display: flex;
-    align-items: center;
-    gap: 0.01rem;
-    z-index: 10;
-    position: relative;
-  }
-
-  .lang-btn {
-    font-family: 'Forta', sans-serif;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--color-slate);
-    background: none;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    padding: 0.25rem 0.5rem;
-  }
-
-  .lang-btn:hover {
-    color: var(--color-primary);
-  }
-
-  .lang-btn.active {
-    color: var(--color-primary);
-    font-weight: 600;
-  }
-
-  .lang-divider {
-    color: var(--color-warm);
-    font-size: 0.875rem;
-    transition: color 0.3s ease;
-  }
-
-  /* Dark section language toggle */
-  .site-header.dark-section .lang-btn {
-    color: rgba(255, 255, 255, 0.7);
-  }
-
-  .site-header.dark-section .lang-btn:hover,
-  .site-header.dark-section .lang-btn.active {
-    color: #ffffff;
-  }
-
-  .site-header.dark-section .lang-divider {
-    color: rgba(255, 255, 255, 0.5);
-  }
-
-  /* Burger menu */
+  /* Burger menu - always visible */
   .burger-menu {
     display: flex;
     align-items: center;
@@ -232,12 +212,54 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
     height: 24px;
   }
 
-  /* Dark section burger menu */
   .site-header.dark-section .burger-menu {
     color: #ffffff;
   }
 
-  /* Floating menu - Modern Design */
+  /* Progress bar */
+  .header-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--color-warm);
+  }
+
+  .header-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--color-primary);
+    transition: width 0.15s linear;
+  }
+
+  .site-header.dark-section .header-progress {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .site-header.dark-section .header-progress-bar {
+    background: #ffffff;
+  }
+
+  /* Breadcrumb */
+  .header-breadcrumb {
+    padding: 0 1.5rem 0.5rem;
+  }
+
+  .breadcrumb-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.625rem;
+    font-weight: 500;
+    color: var(--color-slate);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .site-header.dark-section .breadcrumb-text {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Floating menu */
   .floating-menu {
     position: fixed;
     top: 4.5rem;
@@ -253,7 +275,7 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
     visibility: hidden;
     transform: translateY(-8px) scale(0.95);
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    min-width: 160px;
+    min-width: 200px;
     overflow: hidden;
   }
 
@@ -272,7 +294,7 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
 
   .floating-menu-item {
     font-family: 'Forta', sans-serif;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     font-weight: 500;
     color: var(--color-primary);
     text-decoration: none;
@@ -356,7 +378,7 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
     .floating-menu {
       top: 5rem;
       right: 1.5rem;
-      min-width: 180px;
+      min-width: 220px;
       border-radius: 18px;
     }
 
@@ -365,7 +387,7 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
     }
 
     .floating-menu-item {
-      font-size: 1rem;
+      font-size: 0.9375rem;
       padding: 0.875rem 1.25rem;
       border-radius: 12px;
     }
@@ -389,20 +411,15 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
     .logo-image {
       height: 3rem;
     }
-
-    .lang-btn {
-      font-size: 1rem;
-    }
   }
 </style>
 
 <script>
-  // Detect which section is visible and change header colors using Intersection Observer
+  // Section detection for header color changes
   const header = document.querySelector('.site-header');
   const sections = document.querySelectorAll('.intro-section');
 
   if (header && sections.length > 0) {
-    // For intro page - detect dark sections
     const observerOptions = {
       root: null,
       rootMargin: '-50% 0px -50% 0px',
@@ -413,11 +430,8 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const section = entry.target;
-
-          // Reset all section classes
           header.classList.remove('dark-section', 'transparent-section');
 
-          // Check which section is visible
           if (section.classList.contains('section-2')) {
             header.classList.add('dark-section');
           } else if (section.classList.contains('section-3')) {
@@ -427,27 +441,44 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
       });
     }, observerOptions);
 
-    // Observe all sections
-    sections.forEach(section => {
-      observer.observe(section);
+    sections.forEach(section => observer.observe(section));
+  }
+
+  // Floating menu toggle
+  const burgerMenuBtn = document.getElementById('burger-menu-btn');
+  const floatingMenu = document.getElementById('floating-menu');
+
+  if (burgerMenuBtn && floatingMenu) {
+    burgerMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      floatingMenu.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!floatingMenu.contains(e.target as Node) && e.target !== burgerMenuBtn) {
+        floatingMenu.classList.remove('active');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && floatingMenu.classList.contains('active')) {
+        floatingMenu.classList.remove('active');
+      }
     });
   }
 
-  // Language toggle functionality
-  const langButtons = document.querySelectorAll('.lang-btn');
+  // Language toggle in floating menu — sets html[lang] + localStorage
+  const floatingLangButtons = document.querySelectorAll('.floating-lang-btn');
 
-  langButtons.forEach(button => {
+  floatingLangButtons.forEach(button => {
     button.addEventListener('click', () => {
-      // Remove active class from all buttons
-      langButtons.forEach(btn => btn.classList.remove('active'));
-
-      // Add active class to clicked button
+      floatingLangButtons.forEach(btn => btn.classList.remove('active'));
       button.classList.add('active');
 
-      // Store language preference
       const lang = button.getAttribute('data-lang');
       if (lang) {
         localStorage.setItem('preferredLanguage', lang);
+        document.documentElement.lang = lang;
       }
     });
   });
@@ -456,70 +487,13 @@ const { artworkNumber, showBurgerMenu = false } = Astro.props;
   if (typeof window !== 'undefined') {
     const savedLang = localStorage.getItem('preferredLanguage');
     if (savedLang) {
-      langButtons.forEach(btn => {
+      document.documentElement.lang = savedLang;
+      floatingLangButtons.forEach(btn => {
         btn.classList.remove('active');
         if (btn.getAttribute('data-lang') === savedLang) {
           btn.classList.add('active');
         }
       });
-    }
-  }
-
-  // Floating menu functionality
-  const burgerMenuBtn = document.getElementById('burger-menu-btn');
-  const floatingMenu = document.getElementById('floating-menu');
-
-  if (burgerMenuBtn && floatingMenu) {
-    // Toggle menu
-    burgerMenuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      floatingMenu.classList.toggle('active');
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!floatingMenu.contains(e.target as Node) && e.target !== burgerMenuBtn) {
-        floatingMenu.classList.remove('active');
-      }
-    });
-
-    // Close menu with Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && floatingMenu.classList.contains('active')) {
-        floatingMenu.classList.remove('active');
-      }
-    });
-
-    // Handle language toggle in floating menu
-    const floatingLangButtons = floatingMenu.querySelectorAll('.floating-lang-btn');
-
-    floatingLangButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        // Remove active class from all buttons
-        floatingLangButtons.forEach(btn => btn.classList.remove('active'));
-
-        // Add active class to clicked button
-        button.classList.add('active');
-
-        // Store language preference
-        const lang = button.getAttribute('data-lang');
-        if (lang) {
-          localStorage.setItem('preferredLanguage', lang);
-        }
-      });
-    });
-
-    // Restore language preference on load
-    if (typeof window !== 'undefined') {
-      const savedLang = localStorage.getItem('preferredLanguage');
-      if (savedLang) {
-        floatingLangButtons.forEach(btn => {
-          btn.classList.remove('active');
-          if (btn.getAttribute('data-lang') === savedLang) {
-            btn.classList.add('active');
-          }
-        });
-      }
     }
   }
 </script>

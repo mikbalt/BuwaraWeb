@@ -2,8 +2,8 @@
   {
     "id": "story-001",
     "code": "J01-001",
-    "title": "Vernacular Dilemma",
-    "subtitle": "Discussion about old things in post-modern era",
+    "title": { "en": "Vernacular Dilemma", "id": "Dilema Vernakular" },
+    "subtitle": { "en": "Discussion about old things in post-modern era", "id": "Diskusi tentang hal-hal lama di era post-modern" },
     "artist": "Radhian",
     "articleAuthor": "Radhian",
     "location": "Betawi, Jakarta, Indonesia",
@@ -13,33 +13,33 @@
     "sections": [
       {
         "number": "01",
-        "title": "Vernakular vs Modern",
-        "subtitle": "Betawi, Jakarta, Indonesia",
+        "title": { "en": "Vernacular vs Modern", "id": "Vernakular vs Modern" },
+        "subtitle": { "en": "Betawi, Jakarta, Indonesia", "id": "Betawi, Jakarta, Indonesia" },
         "image": "/images/artworks/image1.png",
-        "text": "Vernakular tak mau, tapi modern pun tak sampai. Bagaimana seharusnya kita menggunakan warisan budaya? apakah museumkan yang lama, lalu modifikasi yang masih relevan? atau harus tetap dipertahankan & digunakan sebagaimana adanya?\n\nSecara singkat, vernakular adalah istilah yang merujuk pada sesuatu yang asli, lokal, atau pribumi, berkembang tanpa campur tangan profesional eksternal dan terbentuk dari pengetahuan lokal melalui \"trial and error\" dari pendahulunya. Berbeda dengan kata \"tradisional\", prinsip vernakular tidak bersifat tradisi atau diatur untuk digunakan turun-temurun. Kata \"menggunakan\" rasanya terlalu rendahan jika kita menyandingkannya dengan kata \"budaya\". Seolah budaya hanya sebatas fungsionalitas, untung-rugi, dan seperti sesuatu yang dibuat dalam sebuah pabrik. Namun begitulah pola pikir manusia modern, menilai sesuatu berdasarkan fungsi, efektifitas, efisien, dan universal (fleksibel digunakan untuk semua orang)."
+        "text": { "en": "Vernacular doesn't want to, but modern doesn't reach either. How should we use cultural heritage? Should we put the old in museums, modify what's still relevant? Or must it be preserved and used as-is?\n\nIn short, vernacular refers to something original, local, or indigenous — developed without external professional intervention, formed from local knowledge through trial and error by predecessors. Unlike the word \"traditional\", vernacular principles are not tradition-bound or regulated for generational use. The word \"use\" feels too crude when paired with \"culture\". As if culture is merely functionality, profit-loss, made in a factory. Yet that is the modern mindset — judging things by function, effectiveness, efficiency, and universality.", "id": "Vernakular tak mau, tapi modern pun tak sampai. Bagaimana seharusnya kita menggunakan warisan budaya? apakah museumkan yang lama, lalu modifikasi yang masih relevan? atau harus tetap dipertahankan & digunakan sebagaimana adanya?\n\nSecara singkat, vernakular adalah istilah yang merujuk pada sesuatu yang asli, lokal, atau pribumi, berkembang tanpa campur tangan profesional eksternal dan terbentuk dari pengetahuan lokal melalui \"trial and error\" dari pendahulunya. Berbeda dengan kata \"tradisional\", prinsip vernakular tidak bersifat tradisi atau diatur untuk digunakan turun-temurun. Kata \"menggunakan\" rasanya terlalu rendahan jika kita menyandingkannya dengan kata \"budaya\". Seolah budaya hanya sebatas fungsionalitas, untung-rugi, dan seperti sesuatu yang dibuat dalam sebuah pabrik. Namun begitulah pola pikir manusia modern, menilai sesuatu berdasarkan fungsi, efektifitas, efisien, dan universal (fleksibel digunakan untuk semua orang)." }
       },
       {
         "number": "02",
-        "title": "Dilema Pasca-Kolonial",
-        "subtitle": "Indonesia Post-Independence",
+        "title": { "en": "Post-Colonial Dilemma", "id": "Dilema Pasca-Kolonial" },
+        "subtitle": { "en": "Indonesia Post-Independence", "id": "Indonesia Pasca Kemerdekaan" },
         "image": "/images/artworks/image2.png",
-        "text": "Indonesia merupakan negara multi-kultural yang mengalami masa penjajahan atau kolonialisme. Dari penjajah itulah berbagai ilmu modern masuk ke indonesia sampai ke pelosok-pelosok negri. Setelah Indonesia merdeka, masyarakat Indonesia seolah kebingungan akan budaya mereka sendiri. Satu, mereka punya warisan budaya adat/tradisional (namun dianggap kuno dan membosankan). Dua, mereka terbantu dan suka akan pengetahuan modern yang dibawa penjajah (padahal belum tentu cocok dengan budaya tradisional mereka). Tiga, mereka merasa perlu membuat identitas dan budaya baru yang melambangkan persatuan negara Indonesia (padahal slogan negaranya sendiri adalah \"berbeda-beda tapi tetap satu\")."
+        "text": { "en": "Indonesia is a multi-cultural nation that experienced colonialism. From the colonizers, various modern knowledge entered Indonesia to the farthest corners. After independence, Indonesians seemed confused about their own culture. One, they have traditional cultural heritage (but considered old-fashioned and boring). Two, they were helped by and liked the modern knowledge brought by colonizers (though it may not fit their traditional culture). Three, they felt the need to create a new identity and culture symbolizing national unity (though their own motto is \"unity in diversity\").", "id": "Indonesia merupakan negara multi-kultural yang mengalami masa penjajahan atau kolonialisme. Dari penjajah itulah berbagai ilmu modern masuk ke indonesia sampai ke pelosok-pelosok negri. Setelah Indonesia merdeka, masyarakat Indonesia seolah kebingungan akan budaya mereka sendiri. Satu, mereka punya warisan budaya adat/tradisional (namun dianggap kuno dan membosankan). Dua, mereka terbantu dan suka akan pengetahuan modern yang dibawa penjajah (padahal belum tentu cocok dengan budaya tradisional mereka). Tiga, mereka merasa perlu membuat identitas dan budaya baru yang melambangkan persatuan negara Indonesia (padahal slogan negaranya sendiri adalah \"berbeda-beda tapi tetap satu\")." }
       },
       {
         "number": "03",
-        "title": "Tersesat di Era Post-Modern",
-        "subtitle": "Neo-Vernacular Dilemma",
+        "title": { "en": "Lost in the Post-Modern Era", "id": "Tersesat di Era Post-Modern" },
+        "subtitle": { "en": "Neo-Vernacular Dilemma", "id": "Dilema Neo-Vernakular" },
         "image": "/images/artworks/image1.png",
-        "text": "Saat ini, kita sudah tidak lagi hidup di era pra-modern (vernakular), juga sudah melewati era modern (zaman penjajahan belanda), kita hidup di zaman post-modern. Salah satu buah dari pemikiran post modern adalah munculnya prinsip Neo-vernakular atau regionalisme kritis dimana seharusnya, pengetahuan vernakular dikombinasikan dengan pengetahuan modern agar kita mendapatkan kemudahan dari pengetahuan modern, namun tetap memiliki nilai luhur ala pengetahuan vernakular. Namun kondisinya, di berbagai tempat di Indonesia, kita seperti tersesat tentang arah budaya kita. Sudah tidak mau dan tidak mungkin vernakular (karena keterbatasan sumber daya alam, dan juga masuknya profesional dengan pengetahuan modern), tapi juga tahu bahwa budaya modern yang mereka gunakan saat ini tidak berdampak baik bagi identitas kultural. Hal ini berjalan terus seiring waktu dan khawatir semuanya jadi terlambat. Sebagian kehilangan rumah-rumah adatnya sembari bergumul mengejar modernitas (berusaha menjadi amerika atau eropa), padahal potensi budaya yang mereka punya jauh lebih besar dari yang mereka kira."
+        "text": { "en": "Today, we no longer live in the pre-modern era (vernacular), nor the modern era (Dutch colonial period) — we live in the post-modern age. One fruit of post-modern thinking is the emergence of Neo-vernacular or critical regionalism, where vernacular knowledge should be combined with modern knowledge so we gain modern conveniences while retaining the noble values of vernacular wisdom. But in many places in Indonesia, we seem lost about our cultural direction. No longer wanting or able to be vernacular (due to limited natural resources and the influx of modern professionals), yet knowing that the modern culture they use doesn't positively impact cultural identity. This continues over time, and we fear it may be too late. Some lose their traditional houses while struggling to chase modernity (trying to become America or Europe), when their cultural potential is far greater than they realize.", "id": "Saat ini, kita sudah tidak lagi hidup di era pra-modern (vernakular), juga sudah melewati era modern (zaman penjajahan belanda), kita hidup di zaman post-modern. Salah satu buah dari pemikiran post modern adalah munculnya prinsip Neo-vernakular atau regionalisme kritis dimana seharusnya, pengetahuan vernakular dikombinasikan dengan pengetahuan modern agar kita mendapatkan kemudahan dari pengetahuan modern, namun tetap memiliki nilai luhur ala pengetahuan vernakular. Namun kondisinya, di berbagai tempat di Indonesia, kita seperti tersesat tentang arah budaya kita. Sudah tidak mau dan tidak mungkin vernakular (karena keterbatasan sumber daya alam, dan juga masuknya profesional dengan pengetahuan modern), tapi juga tahu bahwa budaya modern yang mereka gunakan saat ini tidak berdampak baik bagi identitas kultural. Hal ini berjalan terus seiring waktu dan khawatir semuanya jadi terlambat. Sebagian kehilangan rumah-rumah adatnya sembari bergumul mengejar modernitas (berusaha menjadi amerika atau eropa), padahal potensi budaya yang mereka punya jauh lebih besar dari yang mereka kira." }
       }
     ],
-    "closingQuestion": "Menurutmu, siapa pihak yang paling capable untuk merumuskan dan mengimajinasikan perkembangan budaya ala post-modern kedepan? Apakah warga kampung? akademisi? NGO? pemerintah? atau mungkinkah ada kerjasama dari semua pihak itu?"
+    "closingQuestion": { "en": "In your opinion, who is most capable of formulating and imagining post-modern cultural development? Village residents? Academics? NGOs? Government? Or could there be collaboration among all?", "id": "Menurutmu, siapa pihak yang paling capable untuk merumuskan dan mengimajinasikan perkembangan budaya ala post-modern kedepan? Apakah warga kampung? akademisi? NGO? pemerintah? atau mungkinkah ada kerjasama dari semua pihak itu?" }
   },
   {
     "id": "story-002",
     "code": "J01-002",
-    "title": "Story Title Two",
-    "subtitle": "Echoes of Heritage",
+    "title": { "en": "Story Title Two", "id": "Judul Cerita Dua" },
+    "subtitle": { "en": "Echoes of Heritage", "id": "Gema Warisan" },
     "artist": "Artist Name",
     "articleAuthor": "Nakula Sadewa",
     "location": "Bandung, Jawa Barat",
@@ -49,26 +49,26 @@
     "sections": [
       {
         "number": "01",
-        "title": "First Chapter",
-        "subtitle": "Bandung Heritage",
+        "title": { "en": "First Chapter", "id": "Bab Pertama" },
+        "subtitle": { "en": "Bandung Heritage", "id": "Warisan Bandung" },
         "image": "/images/artworks/image1.png",
-        "text": "First paragraph introducing the story and its context in Bandung. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        "text": { "en": "First paragraph introducing the story and its context in Bandung. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", "id": "Paragraf pertama memperkenalkan cerita dan konteksnya di Bandung. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." }
       },
       {
         "number": "02",
-        "title": "Second Chapter",
-        "subtitle": "Colonial Architecture",
+        "title": { "en": "Second Chapter", "id": "Bab Kedua" },
+        "subtitle": { "en": "Colonial Architecture", "id": "Arsitektur Kolonial" },
         "image": "/images/artworks/image2.png",
-        "text": "Second paragraph providing deeper insights and reflections. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        "text": { "en": "Second paragraph providing deeper insights and reflections. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.", "id": "Paragraf kedua memberikan wawasan dan refleksi yang lebih dalam. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." }
       }
     ],
-    "closingQuestion": "How do we preserve cultural heritage while embracing change?"
+    "closingQuestion": { "en": "How do we preserve cultural heritage while embracing change?", "id": "Bagaimana kita melestarikan warisan budaya sambil menerima perubahan?" }
   },
   {
     "id": "story-003",
     "code": "J01-003",
-    "title": "Story Title Three",
-    "subtitle": "Urban Transformations",
+    "title": { "en": "Story Title Three", "id": "Judul Cerita Tiga" },
+    "subtitle": { "en": "Urban Transformations", "id": "Transformasi Urban" },
     "artist": "Artist Name",
     "articleAuthor": "Nakula Sadewa",
     "location": "Yogyakarta, DI Yogyakarta",
@@ -78,26 +78,26 @@
     "sections": [
       {
         "number": "01",
-        "title": "Opening",
-        "subtitle": "Yogyakarta, DI Yogyakarta",
+        "title": { "en": "Opening", "id": "Pembukaan" },
+        "subtitle": { "en": "Yogyakarta, DI Yogyakarta", "id": "Yogyakarta, DI Yogyakarta" },
         "image": "/images/artworks/image1.png",
-        "text": "Opening paragraph about urban transformation in Yogyakarta. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        "text": { "en": "Opening paragraph about urban transformation in Yogyakarta. Lorem ipsum dolor sit amet, consectetur adipiscing elit.", "id": "Paragraf pembuka tentang transformasi urban di Yogyakarta. Lorem ipsum dolor sit amet, consectetur adipiscing elit." }
       },
       {
         "number": "02",
-        "title": "Development",
-        "subtitle": "Modern Changes",
+        "title": { "en": "Development", "id": "Perkembangan" },
+        "subtitle": { "en": "Modern Changes", "id": "Perubahan Modern" },
         "image": "/images/artworks/image2.png",
-        "text": "Continuing the narrative with deeper analysis. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        "text": { "en": "Continuing the narrative with deeper analysis. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", "id": "Melanjutkan narasi dengan analisis yang lebih mendalam. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." }
       },
       {
         "number": "03",
-        "title": "Conclusion",
-        "subtitle": "Future Vision",
+        "title": { "en": "Conclusion", "id": "Kesimpulan" },
+        "subtitle": { "en": "Future Vision", "id": "Visi Masa Depan" },
         "image": "/images/artworks/image1.png",
-        "text": "Final thoughts on the transformation. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
+        "text": { "en": "Final thoughts on the transformation. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.", "id": "Pemikiran akhir tentang transformasi. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris." }
       }
     ],
-    "closingQuestion": "Can cities evolve while maintaining their soul?"
+    "closingQuestion": { "en": "Can cities evolve while maintaining their soul?", "id": "Bisakah kota berkembang sambil mempertahankan jiwanya?" }
   }
 ]

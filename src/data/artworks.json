@@ -1,8 +1,8 @@
 [
   {
     "id": "makassar-001",
-    "title": "Alun-alun Karebosi, Kota Makassar",
-    "subtitle": "Suatu Hari di Kota Anging Mammiri",
+    "title": { "en": "Alun-alun Karebosi, Makassar City", "id": "Alun-alun Karebosi, Kota Makassar" },
+    "subtitle": { "en": "A Day in the City of Anging Mammiri", "id": "Suatu Hari di Kota Anging Mammiri" },
     "artist": "Heru Barlan Jodi",
     "articleAuthor": "Nakula Sadewa",
     "location": "Makassar, Sulawesi Selatan",
@@ -10,17 +10,17 @@
     "image1": "/images/artworks/image1.png",
     "image2": "/images/artworks/image2.png",
     "mapImage": "/images/artworks/makassar-001-map.jpg",
-    "mapCaption": "Alun-alun Karebosi terletak di jantung kota Makassar",
+    "mapCaption": { "en": "Alun-alun Karebosi is located in the heart of Makassar", "id": "Alun-alun Karebosi terletak di jantung kota Makassar" },
     "paragraphs": [
-      "Alun-alun Karebosi adalah jantung kehidupan urban di Makassar. Setiap sore, ruang terbuka ini menjadi tempat berkumpul warga dari berbagai lapisan masyarakat. Anak-anak berlarian, pedagang kaki lima membentangkan dagangan, dan orang-orang tua duduk berbincang sambil menikmati angin sore yang sejuk.",
-      "Di tengah hiruk pikuk perkembangan kota modern, Karebosi tetap mempertahankan identitasnya sebagai ruang publik demokratis. Tidak ada sekat yang membedakan kelas sosial di sini - semua orang bebas datang dan menikmati ruang ini dengan cara mereka masing-masing. Ini adalah cerminan dari filosofi 'Sipakatau, Sipakalebbi' - saling menghargai dan memanusiakan sesama."
+      { "en": "Alun-alun Karebosi is the heart of urban life in Makassar. Every afternoon, this open space becomes a gathering place for people from all walks of life. Children run around, street vendors spread their wares, and elders sit chatting while enjoying the cool evening breeze.", "id": "Alun-alun Karebosi adalah jantung kehidupan urban di Makassar. Setiap sore, ruang terbuka ini menjadi tempat berkumpul warga dari berbagai lapisan masyarakat. Anak-anak berlarian, pedagang kaki lima membentangkan dagangan, dan orang-orang tua duduk berbincang sambil menikmati angin sore yang sejuk." },
+      { "en": "Amid the hustle of modern city development, Karebosi maintains its identity as a democratic public space. There are no barriers distinguishing social classes here — everyone is free to come and enjoy this space in their own way. This reflects the philosophy of 'Sipakatau, Sipakalebbi' — mutual respect and humanizing one another.", "id": "Di tengah hiruk pikuk perkembangan kota modern, Karebosi tetap mempertahankan identitasnya sebagai ruang publik demokratis. Tidak ada sekat yang membedakan kelas sosial di sini - semua orang bebas datang dan menikmati ruang ini dengan cara mereka masing-masing. Ini adalah cerminan dari filosofi 'Sipakatau, Sipakalebbi' - saling menghargai dan memanusiakan sesama." }
     ],
-    "closingQuestion": "Bagaimana ruang publik seperti Karebosi dapat terus bertahan sebagai tempat demokratis di tengah modernisasi kota?"
+    "closingQuestion": { "en": "How can public spaces like Karebosi continue to survive as democratic places amid city modernization?", "id": "Bagaimana ruang publik seperti Karebosi dapat terus bertahan sebagai tempat demokratis di tengah modernisasi kota?" }
   },
   {
     "id": "bandung-001",
-    "title": "Jalan Braga, Kota Bandung",
-    "subtitle": "Memori dalam Arsitektur",
+    "title": { "en": "Jalan Braga, Bandung City", "id": "Jalan Braga, Kota Bandung" },
+    "subtitle": { "en": "Memory in Architecture", "id": "Memori dalam Arsitektur" },
     "artist": "Heru Barlan Jodi",
     "articleAuthor": "Nakula Sadewa",
     "location": "Bandung, Jawa Barat",
@@ -28,17 +28,17 @@
     "image1": "/images/artworks/image1.png",
     "image2": "/images/artworks/image2.png",
     "mapImage": "/images/artworks/makassar-001-map.jpg",
-    "mapCaption": "Jalan Braga merupakan koridor bersejarah di pusat kota Bandung",
+    "mapCaption": { "en": "Jalan Braga is a historic corridor in the center of Bandung", "id": "Jalan Braga merupakan koridor bersejarah di pusat kota Bandung" },
     "paragraphs": [
-      "Jalan Braga adalah saksi bisu perjalanan waktu Bandung. Dari era kolonial hingga modern, jalan ini menyimpan lapisan-lapisan sejarah dalam setiap sudut bangunannya. Kafe-kafe tua berdampingan dengan toko modern, menciptakan dialog unik antara masa lalu dan masa kini.",
-      "Arsitektur art deco yang masih bertahan di sepanjang jalan ini menjadi pengingat akan kejayaan Bandung sebagai Paris van Java. Setiap fasad bangunan menyimpan cerita - tentang pertemuan, percakapan, dan mimpi-mimpi yang pernah terjadi di sini. Ini adalah ruang di mana waktu bergerak lambat, memberi kesempatan untuk merenung."
+      { "en": "Jalan Braga is a silent witness to Bandung's journey through time. From the colonial era to the modern day, this street holds layers of history in every corner of its buildings. Old cafes stand alongside modern shops, creating a unique dialogue between past and present.", "id": "Jalan Braga adalah saksi bisu perjalanan waktu Bandung. Dari era kolonial hingga modern, jalan ini menyimpan lapisan-lapisan sejarah dalam setiap sudut bangunannya. Kafe-kafe tua berdampingan dengan toko modern, menciptakan dialog unik antara masa lalu dan masa kini." },
+      { "en": "The art deco architecture that still survives along this street is a reminder of Bandung's glory as the Paris van Java. Every building facade holds stories — of meetings, conversations, and dreams that once took place here. This is a space where time moves slowly, giving opportunity for reflection.", "id": "Arsitektur art deco yang masih bertahan di sepanjang jalan ini menjadi pengingat akan kejayaan Bandung sebagai Paris van Java. Setiap fasad bangunan menyimpan cerita - tentang pertemuan, percakapan, dan mimpi-mimpi yang pernah terjadi di sini. Ini adalah ruang di mana waktu bergerak lambat, memberi kesempatan untuk merenung." }
     ],
-    "closingQuestion": "Apakah nostalgia arsitektur kolonial dapat hidup berdampingan dengan identitas kota yang terus berkembang?"
+    "closingQuestion": { "en": "Can the nostalgia of colonial architecture coexist with the ever-evolving city identity?", "id": "Apakah nostalgia arsitektur kolonial dapat hidup berdampingan dengan identitas kota yang terus berkembang?" }
   },
   {
     "id": "yogyakarta-001",
-    "title": "Alun-alun Kidul, Yogyakarta",
-    "subtitle": "Antara Sakral dan Profan",
+    "title": { "en": "Alun-alun Kidul, Yogyakarta", "id": "Alun-alun Kidul, Yogyakarta" },
+    "subtitle": { "en": "Between Sacred and Profane", "id": "Antara Sakral dan Profan" },
     "artist": "Heru Barlan Jodi",
     "articleAuthor": "Nakula Sadewa",
     "location": "Yogyakarta, DI Yogyakarta",
@@ -46,11 +46,11 @@
     "image1": "/images/artworks/image1.png",
     "image2": "/images/artworks/image2.png",
     "mapImage": "/images/artworks/makassar-001-map.jpg",
-    "mapCaption": "Alun-alun Kidul terletak di sisi selatan Keraton Yogyakarta",
+    "mapCaption": { "en": "Alun-alun Kidul is located on the south side of Keraton Yogyakarta", "id": "Alun-alun Kidul terletak di sisi selatan Keraton Yogyakarta" },
     "paragraphs": [
-      "Alun-alun Kidul adalah ruang yang hidup dalam dualitas. Di siang hari, tempat ini ramai dengan aktivitas sehari-hari - anak-anak bermain, pedagang berjualan, wisatawan berfoto. Namun saat malam tiba, suasana berubah menjadi mistis, dihiasi oleh ritual masangin - mencoba melewati dua pohon beringin dengan mata tertutup.",
-      "Keberadaan Keraton Yogyakarta sebagai tetangga memberi dimensi sakral pada ruang ini. Alun-alun bukan sekadar taman kota, melainkan bagian dari kosmologi Jawa yang menempatkan raja sebagai poros dunia. Namun fungsi publiknya tetap kuat - semua orang, tanpa memandang status, dapat menikmati ruang ini."
+      { "en": "Alun-alun Kidul is a space that lives in duality. During the day, it's bustling with daily activities — children playing, vendors selling, tourists photographing. But when night falls, the atmosphere turns mystical, adorned by the masangin ritual — trying to walk between two banyan trees blindfolded.", "id": "Alun-alun Kidul adalah ruang yang hidup dalam dualitas. Di siang hari, tempat ini ramai dengan aktivitas sehari-hari - anak-anak bermain, pedagang berjualan, wisatawan berfoto. Namun saat malam tiba, suasana berubah menjadi mistis, dihiasi oleh ritual masangin - mencoba melewati dua pohon beringin dengan mata tertutup." },
+      { "en": "The presence of Keraton Yogyakarta as a neighbor gives this space a sacred dimension. The alun-alun is not merely a city park, but part of Javanese cosmology that places the king as the axis of the world. Yet its public function remains strong — everyone, regardless of status, can enjoy this space.", "id": "Keberadaan Keraton Yogyakarta sebagai tetangga memberi dimensi sakral pada ruang ini. Alun-alun bukan sekadar taman kota, melainkan bagian dari kosmologi Jawa yang menempatkan raja sebagai poros dunia. Namun fungsi publiknya tetap kuat - semua orang, tanpa memandang status, dapat menikmati ruang ini." }
     ],
-    "closingQuestion": "Dapatkah ruang publik modern mempertahankan dimensi spiritualnya tanpa kehilangan sifat inklusifnya?"
+    "closingQuestion": { "en": "Can modern public spaces maintain their spiritual dimension without losing their inclusiveness?", "id": "Dapatkah ruang publik modern mempertahankan dimensi spiritualnya tanpa kehilangan sifat inklusifnya?" }
   }
 ]

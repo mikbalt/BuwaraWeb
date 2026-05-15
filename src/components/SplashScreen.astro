@@ -1,8 +1,11 @@
 ---
-// Splash screen with auto-redirect after 2 seconds
+// Immersive splash screen — 3.5s sequence with bilingual tagline
 ---
 
 <div id="splash" class="splash-screen">
+  <!-- Subtle SVG pattern overlay -->
+  <div class="splash-pattern"></div>
+
   <div class="splash-content">
     <!-- Logo -->
     <div class="logo-container">
@@ -12,6 +15,18 @@
         class="splash-logo"
       />
     </div>
+
+    <!-- Bilingual tagline -->
+    <p class="splash-tagline">
+      <span data-lang-en>we are all wanderers</span>
+      <span data-lang-id>kita semua pengembara</span>
+    </p>
+  </div>
+
+  <!-- Tap to skip hint -->
+  <div class="splash-hint">
+    <span data-lang-en>Tap to skip</span>
+    <span data-lang-id>Ketuk untuk lewati</span>
   </div>
 </div>
 
@@ -24,7 +39,17 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: #000000;
+    background: linear-gradient(145deg, #252d2d 0%, #3e5c68 100%);
+    cursor: pointer;
+  }
+
+  /* Subtle topographic pattern overlay */
+  .splash-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    z-index: 1;
   }
 
   .splash-content {
@@ -32,6 +57,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 1.5rem;
+    z-index: 2;
+    position: relative;
   }
 
   .logo-container {
@@ -44,81 +72,130 @@
   .splash-logo {
     height: 8rem;
     width: auto;
-    animation: gummy-bounce 4s ease-in-out infinite;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: splash-logo-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .splash-tagline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.15em;
+    text-transform: lowercase;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: splash-tagline-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+  }
+
+  .splash-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.05em;
+    z-index: 2;
+    opacity: 0;
+    animation: splash-hint-in 0.5s ease 1.5s forwards;
+  }
+
+  /* Logo: fade-in + scale 0.8→1.0 over 0.8s */
+  @keyframes splash-logo-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Tagline: slide-up + fade-in at 1.5s */
+  @keyframes splash-tagline-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hint: fade in at 1.5s */
+  @keyframes splash-hint-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Fade out animation */
+  @keyframes splash-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  .splash-screen.animate-fade-out {
+    animation: splash-fade-out 0.5s ease-out forwards;
   }
 
   @media (min-width: 768px) {
     .splash-logo {
       height: 10rem;
     }
+
+    .splash-tagline {
+      font-size: 1.125rem;
+    }
   }
 
-  @keyframes gummy-bounce {
-    0% {
-      transform: rotate(0deg) scale(1);
-      opacity: 0;
-    }
-    5% {
+  /* Reduced motion: simple 1s fade in/out */
+  @media (prefers-reduced-motion: reduce) {
+    .splash-logo {
       opacity: 1;
+      transform: scale(1);
+      animation: none;
     }
-    12.5% {
-      transform: rotate(90deg) scale(1.15);
-    }
-    25% {
-      transform: rotate(90deg) scale(1);
-    }
-    37.5% {
-      transform: rotate(180deg) scale(1.15);
-    }
-    50% {
-      transform: rotate(180deg) scale(1);
-    }
-    62.5% {
-      transform: rotate(270deg) scale(1.15);
-    }
-    75% {
-      transform: rotate(270deg) scale(1);
-    }
-    87.5% {
-      transform: rotate(360deg) scale(1.15);
-    }
-    100% {
-      transform: rotate(360deg) scale(1);
-    }
-  }
 
-  @keyframes fade-out {
-    from {
+    .splash-tagline {
       opacity: 1;
+      transform: translateY(0);
+      animation: none;
     }
-    to {
-      opacity: 0;
-    }
-  }
 
-  .animate-fade-out {
-    animation: fade-out 0.4s ease-out forwards;
+    .splash-hint {
+      opacity: 1;
+      animation: none;
+    }
+
+    .splash-screen.animate-fade-out {
+      animation-duration: 0.2s;
+    }
   }
 </style>
 
 <script>
-  // Auto-hide splash screen after 2 seconds
   const splash = document.getElementById('splash');
+  if (!splash) throw new Error('Splash element not found');
 
-  setTimeout(() => {
-    if (splash) {
-      splash.classList.add('animate-fade-out');
-      setTimeout(() => {
-        splash.style.display = 'none';
-      }, 400);
-    }
-  }, 2000);
-
-  // Allow tap to skip
-  splash?.addEventListener('click', () => {
+  const dismiss = () => {
+    if (splash.classList.contains('animate-fade-out')) return;
     splash.classList.add('animate-fade-out');
     setTimeout(() => {
       splash.style.display = 'none';
-    }, 400);
+    }, 500);
+  };
+
+  // Auto-dismiss after 3.5s (full sequence)
+  const autoTimer = setTimeout(dismiss, 3500);
+
+  // Tap to skip
+  splash.addEventListener('click', () => {
+    clearTimeout(autoTimer);
+    dismiss();
   });
 </script>

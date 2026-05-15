@@ -1,0 +1,192 @@
+{
+  "splash": {
+    "tagline": {
+      "en": "we are all wanderers",
+      "id": "kita semua pengembara"
+    },
+    "tapToSkip": {
+      "en": "Tap to skip",
+      "id": "Ketuk untuk lewati"
+    }
+  },
+  "nav": {
+    "home": {
+      "en": "Home",
+      "id": "Beranda"
+    },
+    "intro": {
+      "en": "Intro",
+      "id": "Intro"
+    },
+    "journey01": {
+      "en": "Journey 01 - Past & Present",
+      "id": "Journey 01 - Masa Lalu & Kini"
+    },
+    "journey02": {
+      "en": "Journey 02 - Future",
+      "id": "Journey 02 - Masa Depan"
+    },
+    "contact": {
+      "en": "Contact",
+      "id": "Kontak"
+    }
+  },
+  "response": {
+    "title": {
+      "en": "Your Response",
+      "id": "Tanggapan Anda"
+    },
+    "namePlaceholder": {
+      "en": "Your name",
+      "id": "Nama Anda"
+    },
+    "textPlaceholder": {
+      "en": "Write your thoughts...",
+      "id": "Tuliskan pemikiran Anda..."
+    },
+    "submit": {
+      "en": "Submit",
+      "id": "Kirim"
+    },
+    "successMessage": {
+      "en": "Thank you for your response!",
+      "id": "Terima kasih atas tanggapan Anda!"
+    },
+    "reactions": {
+      "thoughtful": {
+        "en": "Thoughtful",
+        "id": "Merenung"
+      },
+      "inspired": {
+        "en": "Inspired",
+        "id": "Terinspirasi"
+      },
+      "curious": {
+        "en": "Curious",
+        "id": "Penasaran"
+      },
+      "moved": {
+        "en": "Moved",
+        "id": "Terharu"
+      },
+      "hopeful": {
+        "en": "Hopeful",
+        "id": "Penuh Harapan"
+      },
+      "surprised": {
+        "en": "Surprised",
+        "id": "Terkejut"
+      }
+    },
+    "chips": {
+      "chip1": {
+        "en": "This made me think",
+        "id": "Ini membuat saya berpikir"
+      },
+      "chip2": {
+        "en": "I want to learn more",
+        "id": "Saya ingin tahu lebih banyak"
+      },
+      "chip3": {
+        "en": "I can relate to this",
+        "id": "Saya bisa merasakan ini"
+      },
+      "chip4": {
+        "en": "This is eye-opening",
+        "id": "Ini membuka mata saya"
+      }
+    }
+  },
+  "intro": {
+    "section1ScrollText": {
+      "en": "Scroll to explore",
+      "id": "Gulir untuk menjelajah"
+    },
+    "section2Text1": {
+      "en": "Imagine if we were born and raised <u>without</u> a cultural background. A blank sheet of paper that ready to be written or drawn on.",
+      "id": "Bayangkan jika kita lahir dan besar <u>tanpa</u> latar belakang budaya. Selembar kertas kosong yang siap ditulis atau digambar."
+    },
+    "section2Text2": {
+      "en": "Naturally, we'd want to explore how culture connects to what we truly need. We'd dive deep into <u>past</u> cultures and imagining the exciting <u>future</u> culture. Without coercion and boring repetition.",
+      "id": "Secara alami, kita ingin mengeksplorasi bagaimana budaya terhubung dengan apa yang benar-benar kita butuhkan. Kita akan menyelami budaya <u>masa lalu</u> dan membayangkan budaya <u>masa depan</u> yang menarik. Tanpa paksaan dan pengulangan yang membosankan."
+    },
+    "section3Text1a": {
+      "en": "In Sanskrit,",
+      "id": "Dalam bahasa Sanskerta,"
+    },
+    "section3Text1b": {
+      "en": "\"buwara\" means \"wandering\".",
+      "id": "\"buwara\" berarti \"mengembara\"."
+    },
+    "section3Text2": {
+      "en": "We're people who love to explore and bringing everyone closer to <span class=\"highlight-red\">culture</span> through unboring everyday <span class=\"highlight-red\">things</span>.",
+      "id": "Kami adalah orang-orang yang suka menjelajah dan mendekatkan semua orang pada <span class=\"highlight-red\">budaya</span> melalui hal-hal <span class=\"highlight-red\">sehari-hari</span> yang tidak membosankan."
+    },
+    "section4Title": {
+      "en": "Ready to explore?",
+      "id": "Siap menjelajah?"
+    },
+    "section4Subtitle": {
+      "en": "Scroll down to enter",
+      "id": "Gulir ke bawah untuk masuk"
+    }
+  },
+  "home": {
+    "mapTitle": {
+      "en": "BUWARA MAP",
+      "id": "PETA BUWARA"
+    },
+    "mapDescription": {
+      "en": "Buwara is an art companion that explores the intersection of culture, tradition, and modern life across the Indonesian archipelago. Through stories, artworks, and journeys, we invite you to wander through the rich tapestry of Indonesian heritage.",
+      "id": "Buwara adalah pendamping seni yang mengeksplorasi persimpangan budaya, tradisi, dan kehidupan modern di seluruh Nusantara. Melalui cerita, karya seni, dan perjalanan, kami mengajak Anda mengembara melalui permadani warisan budaya Indonesia yang kaya."
+    },
+    "imageCaption": {
+      "en": "IMAGE 01 - TRADITIONAL HOUSE",
+      "id": "GAMBAR 01 - RUMAH ADAT"
+    }
+  },
+  "story": {
+    "moreFrom": {
+      "en": "More from",
+      "id": "Lainnya dari"
+    },
+    "comingSoon": {
+      "en": "Coming Soon",
+      "id": "Segera Hadir"
+    },
+    "comingSoonText": {
+      "en": "This story is currently being developed. Check back soon for the full narrative.",
+      "id": "Cerita ini sedang dalam pengembangan. Kembali lagi nanti untuk narasi lengkapnya."
+    },
+    "closingDefault": {
+      "en": "What stories do you think this place holds?",
+      "id": "Cerita apa yang menurutmu tersimpan di tempat ini?"
+    }
+  },
+  "artwork": {
+    "readMore": {
+      "en": "Read More",
+      "id": "Baca Selengkapnya"
+    },
+    "artworkBy": {
+      "en": "Artwork by",
+      "id": "Karya seni oleh"
+    },
+    "articleBy": {
+      "en": "Article by",
+      "id": "Artikel oleh"
+    }
+  },
+  "journey": {
+    "stories": {
+      "en": "Stories",
+      "id": "Cerita"
+    }
+  },
+  "footer": {
+    "tagline": {
+      "en": "We are all wanderers",
+      "id": "Kita semua pengembara"
+    }
+  }
+}
