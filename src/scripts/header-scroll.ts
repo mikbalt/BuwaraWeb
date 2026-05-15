@@ -2,7 +2,15 @@
  * Shared header hide-on-scroll logic.
  * Hides header when scrolling down, shows when scrolling up or at top.
  */
+let cleanup: (() => void) | null = null;
+
 export function initHeaderScroll(selector: string = '.site-header', threshold: number = 50) {
+  // Remove previous listener (View Transitions re-init)
+  if (cleanup) {
+    cleanup();
+    cleanup = null;
+  }
+
   const header = document.querySelector(selector) as HTMLElement;
   if (!header) return;
 
@@ -10,8 +18,8 @@ export function initHeaderScroll(selector: string = '.site-header', threshold: n
 
   header.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
 
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  const onScroll = () => {
+    const scrollTop = window.scrollY;
 
     if (scrollTop <= threshold) {
       header.style.opacity = '1';
@@ -27,7 +35,13 @@ export function initHeaderScroll(selector: string = '.site-header', threshold: n
     }
 
     lastScrollTop = scrollTop;
-  }, { passive: true });
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  cleanup = () => {
+    window.removeEventListener('scroll', onScroll);
+  };
 }
 
 // Init via astro:page-load (View Transitions compatible)

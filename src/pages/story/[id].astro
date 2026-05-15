@@ -294,8 +294,7 @@ const extractFirstSentence = (text: string): string => {
     scroll-snap-type: y proximity;
     overflow-y: scroll;
     overflow-x: hidden;
-    height: 100vh;
-    height: 100dvh;
+    height: calc(var(--vh, 1dvh) * 100);
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
   }
@@ -303,8 +302,7 @@ const extractFirstSentence = (text: string): string => {
   .snap-section {
     scroll-snap-align: start;
     scroll-snap-stop: always;
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(var(--vh, 1dvh) * 100);
     width: 100%;
     display: flex;
     align-items: center;
@@ -397,7 +395,7 @@ const extractFirstSentence = (text: string): string => {
     flex-direction: column;
     gap: 1.25rem;
     padding: 4.5rem 0 2rem;
-    max-height: 100dvh;
+    max-height: calc(var(--vh, 1dvh) * 100);
     overflow-y: auto;
   }
 

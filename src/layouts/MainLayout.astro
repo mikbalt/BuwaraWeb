@@ -26,8 +26,8 @@ const {
     <meta name="description" content={description} />
     <title>{title}</title>
 
-    <!-- Favicon placeholder -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/logo/buwara logo black.png" />
 
     <!-- Preload critical fonts -->
     <link rel="preload" href="/fonts/Forta.ttf" as="font" type="font/ttf" crossorigin />
@@ -55,6 +55,8 @@ const {
     <script>
       import { initScrollAnimations } from '../scripts/scroll-animations.ts';
       import { initCustomCursor } from '../scripts/custom-cursor.ts';
+      import { initViewportHeight } from '../scripts/viewport-height.ts';
+      import { initSmoothScroll } from '../scripts/smooth-scroll.ts';
 
       document.addEventListener('astro:page-load', () => {
         // Restore language preference
@@ -63,6 +65,8 @@ const {
           document.documentElement.lang = savedLang;
         }
 
+        initViewportHeight();
+        initSmoothScroll();
         initScrollAnimations();
       });
 

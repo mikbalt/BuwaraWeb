@@ -22,21 +22,26 @@ import { localize } from '../utils/i18n';
       </div>
 
       <div class="hero-map-content">
-        <h1 class="hero-map-title" data-animate="fade-up">
+        <p class="hero-tagline" data-animate="fade-up">we are all wanderers</p>
+        <h1 class="hero-map-title" data-animate="fade-up" data-animate-delay="0.08s">
           <span data-lang-en>BUWARA MAP</span>
           <span data-lang-id>PETA BUWARA</span>
         </h1>
 
-        <div class="hero-journey-links" data-animate="fade-up" data-animate-delay="0.15s">
-          <a href="/journey/journey-01" class="hero-journey-link">
-            <span data-lang-en>JOURNEY 01 - PAST & PRESENT</span>
-            <span data-lang-id>JOURNEY 01 - MASA LALU & KINI</span>
+        <div class="hero-journey-links" data-animate="fade-up" data-animate-delay="0.2s">
+          <a href="/journey/journey-01" class="hero-journey-chip" style={`--chip-accent: ${journeysData[0].accentColor}`}>
+            <span data-lang-en>JOURNEY 01 — PAST & PRESENT →</span>
+            <span data-lang-id>JOURNEY 01 — MASA LALU & KINI →</span>
           </a>
-          <a href="/journey/journey-02" class="hero-journey-link">
-            <span data-lang-en>JOURNEY 02 - FUTURE</span>
-            <span data-lang-id>JOURNEY 02 - MASA DEPAN</span>
+          <a href="/journey/journey-02" class="hero-journey-chip" style={`--chip-accent: ${journeysData[1].accentColor}`}>
+            <span data-lang-en>JOURNEY 02 — FUTURE →</span>
+            <span data-lang-id>JOURNEY 02 — MASA DEPAN →</span>
           </a>
         </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <div class="scroll-line"></div>
       </div>
     </section>
 
@@ -48,6 +53,7 @@ import { localize } from '../utils/i18n';
             <a
               href={`/journey/${journey.id}`}
               class="journey-preview-card"
+              style={`--journey-accent: ${journey.accentColor}`}
               data-animate="fade-up"
               data-animate-delay={`${index * 0.12}s`}
             >
@@ -75,25 +81,31 @@ import { localize } from '../utils/i18n';
 
     <!-- Section 3: Cultural Image -->
     <section class="cultural-section">
-      <div class="cultural-image-wrapper" data-animate="fade-up">
-        <img
-          src="/images/illustrations/home_rumah.png"
-          alt="Traditional House"
-          class="cultural-image"
-          loading="lazy"
-        />
-        <div class="cultural-caption-overlay">
-          <p class="cultural-caption">
-            <span data-lang-en>IMAGE 01 - TRADITIONAL HOUSE</span>
-            <span data-lang-id>GAMBAR 01 - RUMAH ADAT</span>
+      <div class="cultural-inner">
+        <div class="cultural-image-wrapper image-grain" data-animate="fade-up">
+          <img
+            src="/images/illustrations/home_rumah.png"
+            alt="Traditional House"
+            class="cultural-image"
+            loading="lazy"
+          />
+          <div class="cultural-caption-overlay">
+            <p class="cultural-caption">
+              <span data-lang-en>IMAGE 01 - TRADITIONAL HOUSE</span>
+              <span data-lang-id>GAMBAR 01 - RUMAH ADAT</span>
+            </p>
+          </div>
+        </div>
+        <div class="cultural-text-area" data-animate="fade-up" data-animate-delay="0.1s">
+          <blockquote class="cultural-pull-quote">
+            <span data-lang-en>"Where tradition meets the wandering spirit"</span>
+            <span data-lang-id>"Di mana tradisi bertemu jiwa pengembara"</span>
+          </blockquote>
+          <p class="cultural-description">
+            <span data-lang-en>Buwara is an art companion that explores the intersection of culture, tradition, and modern life across the Indonesian archipelago. Through stories, artworks, and journeys, we invite you to wander through the rich tapestry of Indonesian heritage.</span>
+            <span data-lang-id>Buwara adalah pendamping seni yang mengeksplorasi persimpangan budaya, tradisi, dan kehidupan modern di seluruh Nusantara. Melalui cerita, karya seni, dan perjalanan, kami mengajak Anda mengembara melalui permadani warisan budaya Indonesia yang kaya.</span>
           </p>
         </div>
-      </div>
-      <div class="container-narrow">
-        <p class="cultural-description" data-animate="fade-up">
-          <span data-lang-en>Buwara is an art companion that explores the intersection of culture, tradition, and modern life across the Indonesian archipelago. Through stories, artworks, and journeys, we invite you to wander through the rich tapestry of Indonesian heritage.</span>
-          <span data-lang-id>Buwara adalah pendamping seni yang mengeksplorasi persimpangan budaya, tradisi, dan kehidupan modern di seluruh Nusantara. Melalui cerita, karya seni, dan perjalanan, kami mengajak Anda mengembara melalui permadani warisan budaya Indonesia yang kaya.</span>
-        </p>
       </div>
     </section>
 
@@ -114,20 +126,23 @@ import { localize } from '../utils/i18n';
     padding: 0 1rem;
   }
 
-  /* Section 1: Hero Map */
+  /* ========================================
+     Section 1: Hero Map
+     ======================================== */
   .hero-map-section {
     position: relative;
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(var(--vh, 1dvh) * 100);
     display: flex;
     align-items: flex-end;
-    padding-bottom: 3rem;
+    padding-bottom: 5rem;
+    overflow: hidden;
   }
 
   .hero-map-image-wrapper {
     position: absolute;
     inset: 0;
     z-index: 0;
+    overflow: hidden;
   }
 
   .hero-map-image {
@@ -135,6 +150,8 @@ import { localize } from '../utils/i18n';
     height: 100%;
     object-fit: cover;
     display: block;
+    transform: scale(1.05);
+    will-change: transform;
   }
 
   .hero-map-overlay {
@@ -155,40 +172,96 @@ import { localize } from '../utils/i18n';
     width: 100%;
   }
 
+  .hero-tagline {
+    font-family: 'Crimson Text', 'Georgia', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
   .hero-map-title {
     font-family: 'Forta', sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
     color: #ffffff;
     letter-spacing: 0.08em;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
   }
 
   .hero-journey-links {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.625rem;
   }
 
-  .hero-journey-link {
+  .hero-journey-chip {
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.9);
     letter-spacing: 0.05em;
     text-transform: uppercase;
     text-decoration: none;
-    padding: 0.5rem 0;
-    transition: all 0.2s ease;
     display: inline-block;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+    background: rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+    align-self: flex-start;
   }
 
-  .hero-journey-link:hover {
+  .hero-journey-chip:hover {
+    background: var(--chip-accent);
+    border-color: var(--chip-accent);
     color: #ffffff;
-    transform: translateX(4px);
   }
 
-  /* Section 2: Journey Preview */
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, transparent 100%);
+    animation: scroll-line-draw 2s ease-in-out infinite;
+    transform-origin: top;
+  }
+
+  @keyframes scroll-line-draw {
+    0% {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+    30% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    70% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+  }
+
+  /* ========================================
+     Section 2: Journey Preview
+     ======================================== */
   .journey-preview-section {
     padding: 3rem 0;
   }
@@ -209,9 +282,9 @@ import { localize } from '../utils/i18n';
   }
 
   .journey-preview-card:hover {
-    border-color: var(--color-primary);
+    border-color: var(--journey-accent);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--journey-accent) 15%, transparent);
   }
 
   .journey-preview-header {
@@ -229,6 +302,10 @@ import { localize } from '../utils/i18n';
     color: var(--color-primary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
+  }
+
+  .journey-preview-card:hover .journey-preview-title {
+    color: var(--journey-accent);
   }
 
   .journey-preview-subtitle {
@@ -254,14 +331,27 @@ import { localize } from '../utils/i18n';
     font-size: 0.625rem;
     font-weight: 600;
     color: var(--color-slate);
-    background: var(--color-warm);
+    background: color-mix(in srgb, var(--journey-accent) 12%, var(--color-warm));
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
+    transition: background 0.3s ease;
   }
 
-  /* Section 3: Cultural Image */
+  .journey-preview-card:hover .journey-preview-badge {
+    background: color-mix(in srgb, var(--journey-accent) 20%, white);
+    color: var(--journey-accent);
+  }
+
+  /* ========================================
+     Section 3: Cultural Section
+     ======================================== */
   .cultural-section {
     padding: 0 0 3rem;
+  }
+
+  .cultural-inner {
+    display: flex;
+    flex-direction: column;
   }
 
   .cultural-image-wrapper {
@@ -295,16 +385,32 @@ import { localize } from '../utils/i18n';
     text-transform: uppercase;
   }
 
+  .cultural-text-area {
+    padding: 0 1rem;
+  }
+
+  .cultural-pull-quote {
+    font-family: 'Crimson Text', 'Georgia', serif;
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--color-primary);
+    line-height: 1.5;
+    border-left: 3px solid var(--color-primary);
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+  }
+
   .cultural-description {
     font-family: 'Montserrat', sans-serif;
     font-size: 0.875rem;
     line-height: 1.6;
-    color: var(--color-primary);
+    color: var(--color-text);
     text-align: justify;
-    max-width: 600px;
   }
 
-  /* Responsive */
+  /* ========================================
+     Responsive
+     ======================================== */
   @media (min-width: 640px) {
     .container-narrow {
       padding: 0 1.5rem;
@@ -314,8 +420,8 @@ import { localize } from '../utils/i18n';
       font-size: 1.75rem;
     }
 
-    .hero-journey-link {
-      font-size: 0.8125rem;
+    .hero-journey-chip {
+      font-size: 0.75rem;
     }
 
     .journey-preview-grid {
@@ -329,8 +435,17 @@ import { localize } from '../utils/i18n';
       padding: 0 2rem;
     }
 
+    .hero-tagline {
+      font-size: 1.125rem;
+    }
+
     .hero-map-title {
       font-size: 2rem;
+    }
+
+    .hero-journey-links {
+      flex-direction: row;
+      gap: 0.75rem;
     }
 
     .journey-preview-section {
@@ -339,6 +454,27 @@ import { localize } from '../utils/i18n';
 
     .journey-preview-card {
       padding: 2rem;
+    }
+
+    /* Cultural split layout */
+    .cultural-inner {
+      flex-direction: row;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .cultural-image-wrapper {
+      flex: 3;
+      margin-bottom: 0;
+    }
+
+    .cultural-text-area {
+      flex: 2;
+      padding: 0;
+    }
+
+    .cultural-pull-quote {
+      font-size: 1.25rem;
     }
 
     .cultural-description {
@@ -356,12 +492,17 @@ import { localize } from '../utils/i18n';
       padding: 0 3rem;
     }
 
+    .hero-tagline {
+      font-size: 1.25rem;
+    }
+
     .hero-map-title {
       font-size: 2.5rem;
     }
 
-    .hero-journey-link {
-      font-size: 0.9375rem;
+    .hero-journey-chip {
+      font-size: 0.8125rem;
+      padding: 0.75rem 1.5rem;
     }
 
     .journey-preview-card {
@@ -372,9 +513,24 @@ import { localize } from '../utils/i18n';
       font-size: 1.25rem;
     }
 
+    .cultural-pull-quote {
+      font-size: 1.375rem;
+    }
+
     .cultural-description {
       font-size: 1.0625rem;
-      max-width: 700px;
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-line {
+      animation: none;
+      opacity: 0.5;
+    }
+
+    .hero-map-image {
+      will-change: auto;
     }
   }
 </style>
@@ -382,11 +538,22 @@ import { localize } from '../utils/i18n';
 <script>
   import '../scripts/header-scroll.ts';
 
-  // Redirect first-time visitors to intro page
-  if (typeof window !== 'undefined') {
+  document.addEventListener('astro:page-load', () => {
+    // Redirect first-time visitors to intro page
     const hasVisitedIntro = localStorage.getItem('hasVisitedIntro');
     if (!hasVisitedIntro) {
       window.location.href = '/intro';
+      return;
     }
-  }
+
+    // Hero image parallax
+    const heroImg = document.querySelector('.hero-map-image') as HTMLElement;
+    if (heroImg) {
+      const onScroll = () => {
+        const offset = window.scrollY * 0.15;
+        heroImg.style.transform = `translateY(${offset}px) scale(1.05)`;
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  });
 </script>

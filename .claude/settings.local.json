@@ -8,7 +8,11 @@
       "Bash(npx:*)",
       "Bash(ls -la dist/_astro/*.js)",
       "Bash(xargs wc:*)",
-      "Bash(node:*)"
+      "Bash(node:*)",
+      "WebFetch(domain:milez.jp)",
+      "WebSearch",
+      "WebFetch(domain:webdesignclip.com)",
+      "WebFetch(domain:github.com)"
     ]
   }
 }
