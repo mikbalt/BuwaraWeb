@@ -41,11 +41,4 @@ export function initScrollAnimations() {
   animatedElements.forEach(el => observer.observe(el));
 }
 
-// Auto-init when script is loaded
-if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initScrollAnimations);
-  } else {
-    initScrollAnimations();
-  }
-}
+// Init via astro:page-load in MainLayout (View Transitions compatible)

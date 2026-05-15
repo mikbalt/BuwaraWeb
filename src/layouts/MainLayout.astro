@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import SplashScreen from '../components/SplashScreen.astro';
 
 interface Props {
@@ -36,25 +37,37 @@ const {
     <meta name="theme-color" content="#e8e4dc" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <ClientRouter />
   </head>
   <body>
     {showSplash && <SplashScreen />}
+
+    <!-- Custom cursor elements -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
 
     <main class="min-h-screen">
       <slot />
     </main>
 
-    <!-- Language init + scroll animations -->
+    <!-- Language init + scroll animations + custom cursor -->
     <script>
-      import '../scripts/scroll-animations.ts';
+      import { initScrollAnimations } from '../scripts/scroll-animations.ts';
+      import { initCustomCursor } from '../scripts/custom-cursor.ts';
 
-      // Restore language preference
-      if (typeof window !== 'undefined') {
+      document.addEventListener('astro:page-load', () => {
+        // Restore language preference
         const savedLang = localStorage.getItem('preferredLanguage');
         if (savedLang && (savedLang === 'en' || savedLang === 'id')) {
           document.documentElement.lang = savedLang;
         }
-      }
+
+        initScrollAnimations();
+      });
+
+      // Custom cursor only needs init once (uses event delegation)
+      initCustomCursor();
     </script>
   </body>
 </html>

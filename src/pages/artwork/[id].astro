@@ -24,7 +24,7 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     <!-- Hero Image with parallax -->
     <section class="hero-image-section">
       <div class="container-narrow">
-        <div class="hero-image-container" data-animate="scale-in">
+        <div class="hero-image-container image-grain" data-animate="scale-in">
           <img
             src={artwork.image1}
             alt={localize(artwork.title)}
@@ -65,7 +65,7 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
     <!-- Image 2 -->
     <section class="content-image-section">
       <div class="container-narrow">
-        <div class="content-image-container" data-animate="scale-in">
+        <div class="content-image-container image-grain" data-animate="scale-in">
           <img
             src={artwork.image2}
             alt={`${localize(artwork.title)} - Image 2`}
@@ -419,20 +419,22 @@ const relatedArtworks = artworksData.filter(a => a.id !== artwork.id).slice(0, 2
 <script>
   import '../../scripts/header-scroll.ts';
 
-  // Gentle parallax on hero image
-  const heroImage = document.getElementById('heroImage');
-  if (heroImage) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const scrollY = window.scrollY;
-          const offset = scrollY * 0.15;
-          heroImage.style.transform = `translateY(${offset}px)`;
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-  }
+  document.addEventListener('astro:page-load', () => {
+    // Gentle parallax on hero image
+    const heroImage = document.getElementById('heroImage');
+    if (heroImage) {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            const scrollY = window.scrollY;
+            const offset = scrollY * 0.15;
+            heroImage.style.transform = `translateY(${offset}px)`;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+  });
 </script>

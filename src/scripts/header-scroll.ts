@@ -30,11 +30,5 @@ export function initHeaderScroll(selector: string = '.site-header', threshold: n
   }, { passive: true });
 }
 
-// Auto-init
-if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initHeaderScroll());
-  } else {
-    initHeaderScroll();
-  }
-}
+// Init via astro:page-load (View Transitions compatible)
+document.addEventListener('astro:page-load', () => initHeaderScroll());

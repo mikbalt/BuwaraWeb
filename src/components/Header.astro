@@ -5,16 +5,17 @@ interface Props {
   artworkNumber?: string;
   breadcrumb?: string;
   showProgress?: boolean;
+  accentColor?: string;
 }
 
-const { variant = 'default', artworkNumber, breadcrumb, showProgress = false } = Astro.props;
+const { variant = 'default', artworkNumber, breadcrumb, showProgress = false, accentColor } = Astro.props;
 const isIntro = variant === 'intro';
 ---
 
-<header class:list={['site-header', { 'site-header--intro': isIntro }]}>
+<header class:list={['site-header', { 'site-header--intro': isIntro }]} style={accentColor ? `--journey-accent: ${accentColor}` : ''}>
   <div class="header-container">
     <a href="/" class="brand-text">Buwara</a>
-    <a href="/" class="logo-link">
+    <a href="/" class="logo-link" transition:name="buwara-logo">
       <img
         src="/images/logo/buwara logo blue.png"
         alt="Buwara Logo"
@@ -229,7 +230,10 @@ const isIntro = variant === 'intro';
   .header-progress-bar {
     height: 100%;
     width: 0%;
-    background: var(--color-primary);
+    background: linear-gradient(90deg,
+      color-mix(in srgb, var(--journey-accent, var(--color-primary)) 40%, white) 0%,
+      var(--journey-accent, var(--color-primary)) 100%
+    );
     transition: width 0.15s linear;
   }
 
@@ -415,76 +419,76 @@ const isIntro = variant === 'intro';
 </style>
 
 <script>
-  // Section detection for header color changes
-  const header = document.querySelector('.site-header');
-  const sections = document.querySelectorAll('.intro-section');
+  document.addEventListener('astro:page-load', () => {
+    // Section detection for header color changes
+    const header = document.querySelector('.site-header');
+    const sections = document.querySelectorAll('.intro-section');
 
-  if (header && sections.length > 0) {
-    const observerOptions = {
-      root: null,
-      rootMargin: '-50% 0px -50% 0px',
-      threshold: 0
-    };
+    if (header && sections.length > 0) {
+      const observerOptions = {
+        root: null,
+        rootMargin: '-50% 0px -50% 0px',
+        threshold: 0
+      };
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const section = entry.target;
-          header.classList.remove('dark-section', 'transparent-section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const section = entry.target;
+            header.classList.remove('dark-section', 'transparent-section');
 
-          if (section.classList.contains('section-2')) {
-            header.classList.add('dark-section');
-          } else if (section.classList.contains('section-3')) {
-            header.classList.add('transparent-section');
+            if (section.classList.contains('section-2')) {
+              header.classList.add('dark-section');
+            } else if (section.classList.contains('section-3')) {
+              header.classList.add('transparent-section');
+            }
           }
+        });
+      }, observerOptions);
+
+      sections.forEach(section => observer.observe(section));
+    }
+
+    // Floating menu toggle
+    const burgerMenuBtn = document.getElementById('burger-menu-btn');
+    const floatingMenu = document.getElementById('floating-menu');
+
+    if (burgerMenuBtn && floatingMenu) {
+      burgerMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        floatingMenu.classList.toggle('active');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!floatingMenu.contains(e.target as Node) && e.target !== burgerMenuBtn) {
+          floatingMenu.classList.remove('active');
         }
       });
-    }, observerOptions);
 
-    sections.forEach(section => observer.observe(section));
-  }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && floatingMenu.classList.contains('active')) {
+          floatingMenu.classList.remove('active');
+        }
+      });
+    }
 
-  // Floating menu toggle
-  const burgerMenuBtn = document.getElementById('burger-menu-btn');
-  const floatingMenu = document.getElementById('floating-menu');
+    // Language toggle in floating menu — sets html[lang] + localStorage
+    const floatingLangButtons = document.querySelectorAll('.floating-lang-btn');
 
-  if (burgerMenuBtn && floatingMenu) {
-    burgerMenuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      floatingMenu.classList.toggle('active');
+    floatingLangButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        floatingLangButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const lang = button.getAttribute('data-lang');
+        if (lang) {
+          localStorage.setItem('preferredLanguage', lang);
+          document.documentElement.lang = lang;
+        }
+      });
     });
 
-    document.addEventListener('click', (e) => {
-      if (!floatingMenu.contains(e.target as Node) && e.target !== burgerMenuBtn) {
-        floatingMenu.classList.remove('active');
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && floatingMenu.classList.contains('active')) {
-        floatingMenu.classList.remove('active');
-      }
-    });
-  }
-
-  // Language toggle in floating menu — sets html[lang] + localStorage
-  const floatingLangButtons = document.querySelectorAll('.floating-lang-btn');
-
-  floatingLangButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      floatingLangButtons.forEach(btn => btn.classList.remove('active'));
-      button.classList.add('active');
-
-      const lang = button.getAttribute('data-lang');
-      if (lang) {
-        localStorage.setItem('preferredLanguage', lang);
-        document.documentElement.lang = lang;
-      }
-    });
-  });
-
-  // Restore language preference on load
-  if (typeof window !== 'undefined') {
+    // Restore language preference on load
     const savedLang = localStorage.getItem('preferredLanguage');
     if (savedLang) {
       document.documentElement.lang = savedLang;
@@ -495,5 +499,5 @@ const isIntro = variant === 'intro';
         }
       });
     }
-  }
+  });
 </script>

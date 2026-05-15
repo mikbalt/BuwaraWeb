@@ -39,7 +39,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(145deg, #252d2d 0%, #3e5c68 100%);
+    background-color: #000000;
     cursor: pointer;
   }
 
@@ -72,9 +72,7 @@
   .splash-logo {
     height: 8rem;
     width: auto;
-    opacity: 0;
-    transform: scale(0.8);
-    animation: splash-logo-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: gummy-bounce 4s ease-in-out infinite;
   }
 
   .splash-tagline {
@@ -103,15 +101,37 @@
     animation: splash-hint-in 0.5s ease 1.5s forwards;
   }
 
-  /* Logo: fade-in + scale 0.8→1.0 over 0.8s */
-  @keyframes splash-logo-in {
-    from {
+  @keyframes gummy-bounce {
+    0% {
+      transform: rotate(0deg) scale(1);
       opacity: 0;
-      transform: scale(0.8);
     }
-    to {
+    5% {
       opacity: 1;
-      transform: scale(1);
+    }
+    12.5% {
+      transform: rotate(90deg) scale(1.15);
+    }
+    25% {
+      transform: rotate(90deg) scale(1);
+    }
+    37.5% {
+      transform: rotate(180deg) scale(1.15);
+    }
+    50% {
+      transform: rotate(180deg) scale(1);
+    }
+    62.5% {
+      transform: rotate(270deg) scale(1.15);
+    }
+    75% {
+      transform: rotate(270deg) scale(1);
+    }
+    87.5% {
+      transform: rotate(360deg) scale(1.15);
+    }
+    100% {
+      transform: rotate(360deg) scale(1);
     }
   }
 
@@ -156,8 +176,6 @@
   /* Reduced motion: simple 1s fade in/out */
   @media (prefers-reduced-motion: reduce) {
     .splash-logo {
-      opacity: 1;
-      transform: scale(1);
       animation: none;
     }
 
@@ -179,23 +197,33 @@
 </style>
 
 <script>
-  const splash = document.getElementById('splash');
-  if (!splash) throw new Error('Splash element not found');
+  document.addEventListener('astro:page-load', () => {
+    const splash = document.getElementById('splash');
+    if (!splash) return;
 
-  const dismiss = () => {
-    if (splash.classList.contains('animate-fade-out')) return;
-    splash.classList.add('animate-fade-out');
-    setTimeout(() => {
+    // Only show splash once per session
+    if (sessionStorage.getItem('splashShown')) {
       splash.style.display = 'none';
-    }, 500);
-  };
+      return;
+    }
 
-  // Auto-dismiss after 3.5s (full sequence)
-  const autoTimer = setTimeout(dismiss, 3500);
+    sessionStorage.setItem('splashShown', 'true');
 
-  // Tap to skip
-  splash.addEventListener('click', () => {
-    clearTimeout(autoTimer);
-    dismiss();
+    const dismiss = () => {
+      if (splash.classList.contains('animate-fade-out')) return;
+      splash.classList.add('animate-fade-out');
+      setTimeout(() => {
+        splash.style.display = 'none';
+      }, 500);
+    };
+
+    // Auto-dismiss after 3.5s (full sequence)
+    const autoTimer = setTimeout(dismiss, 3500);
+
+    // Tap to skip
+    splash.addEventListener('click', () => {
+      clearTimeout(autoTimer);
+      dismiss();
+    });
   });
 </script>

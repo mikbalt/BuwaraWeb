@@ -1,5 +1,5 @@
 ---
-// Response section with emoji reactions, quick chips, and inline success
+// Response section with quick chips and inline success
 ---
 
 <section class="response-section">
@@ -8,40 +8,6 @@
       <span data-lang-en>Your Response</span>
       <span data-lang-id>Tanggapan Anda</span>
     </h2>
-
-    <!-- Emoji Reactions -->
-    <div class="reaction-bar" id="reactionBar">
-      <button class="reaction-btn" data-reaction="thoughtful" aria-label="Thoughtful">
-        <span class="reaction-emoji">&#x1F914;</span>
-        <span class="reaction-label" data-lang-en>Thoughtful</span>
-        <span class="reaction-label" data-lang-id>Merenung</span>
-      </button>
-      <button class="reaction-btn" data-reaction="inspired" aria-label="Inspired">
-        <span class="reaction-emoji">&#x2728;</span>
-        <span class="reaction-label" data-lang-en>Inspired</span>
-        <span class="reaction-label" data-lang-id>Terinspirasi</span>
-      </button>
-      <button class="reaction-btn" data-reaction="curious" aria-label="Curious">
-        <span class="reaction-emoji">&#x1F9D0;</span>
-        <span class="reaction-label" data-lang-en>Curious</span>
-        <span class="reaction-label" data-lang-id>Penasaran</span>
-      </button>
-      <button class="reaction-btn" data-reaction="moved" aria-label="Moved">
-        <span class="reaction-emoji">&#x1F49C;</span>
-        <span class="reaction-label" data-lang-en>Moved</span>
-        <span class="reaction-label" data-lang-id>Terharu</span>
-      </button>
-      <button class="reaction-btn" data-reaction="hopeful" aria-label="Hopeful">
-        <span class="reaction-emoji">&#x1F331;</span>
-        <span class="reaction-label" data-lang-en>Hopeful</span>
-        <span class="reaction-label" data-lang-id>Penuh Harapan</span>
-      </button>
-      <button class="reaction-btn" data-reaction="surprised" aria-label="Surprised">
-        <span class="reaction-emoji">&#x1F62E;</span>
-        <span class="reaction-label" data-lang-en>Surprised</span>
-        <span class="reaction-label" data-lang-id>Terkejut</span>
-      </button>
-    </div>
 
     <!-- Quick Response Chips -->
     <div class="response-chips" id="responseChips">
@@ -113,52 +79,6 @@
     font-weight: 600;
     color: var(--color-primary);
     margin-bottom: 1rem;
-  }
-
-  /* Reaction Bar */
-  .reaction-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .reaction-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.5rem 0.625rem;
-    background: none;
-    border: 1px solid var(--color-warm);
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    flex: 0 0 auto;
-  }
-
-  .reaction-btn:hover {
-    border-color: var(--color-primary);
-    background: rgba(62, 92, 104, 0.04);
-  }
-
-  .reaction-btn.selected {
-    border-color: var(--color-primary);
-    background: rgba(62, 92, 104, 0.08);
-    transform: scale(1.05);
-  }
-
-  .reaction-emoji {
-    font-size: 1.25rem;
-    line-height: 1;
-  }
-
-  .reaction-label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.5625rem;
-    font-weight: 500;
-    color: var(--color-slate);
-    white-space: nowrap;
   }
 
   /* Quick Chips */
@@ -304,18 +224,6 @@
       font-size: 1.125rem;
     }
 
-    .reaction-btn {
-      padding: 0.625rem 0.75rem;
-    }
-
-    .reaction-emoji {
-      font-size: 1.5rem;
-    }
-
-    .reaction-label {
-      font-size: 0.625rem;
-    }
-
     .form-submit {
       width: auto;
       align-self: flex-start;
@@ -344,15 +252,6 @@
   // Watch for language changes
   const langObserver = new MutationObserver(updatePlaceholders);
   langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-
-  // Emoji reactions
-  const reactionBtns = document.querySelectorAll('.reaction-btn');
-  reactionBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Toggle selection
-      btn.classList.toggle('selected');
-    });
-  });
 
   // Quick chips — fill textarea
   const chips = document.querySelectorAll('.chip');
@@ -386,16 +285,8 @@
       const name = formData.get('name');
       const response = formData.get('response');
 
-      // Collect selected reactions
-      const selectedReactions: string[] = [];
-      document.querySelectorAll('.reaction-btn.selected').forEach(btn => {
-        const reaction = btn.getAttribute('data-reaction');
-        if (reaction) selectedReactions.push(reaction);
-      });
-
-      // Hide form, show success
+      // Hide form and chips, show success
       form.style.display = 'none';
-      document.querySelector('.reaction-bar')?.setAttribute('style', 'display:none');
       document.querySelector('.response-chips')?.setAttribute('style', 'display:none');
 
       // Trigger success animation
@@ -408,10 +299,8 @@
         successMessage.classList.remove('visible');
         setTimeout(() => {
           form.style.display = '';
-          document.querySelector('.reaction-bar')?.removeAttribute('style');
           document.querySelector('.response-chips')?.removeAttribute('style');
           form.reset();
-          reactionBtns.forEach(btn => btn.classList.remove('selected'));
           chips.forEach(chip => chip.classList.remove('selected'));
           successMessage.style.display = '';
         }, 400);

@@ -3,6 +3,7 @@
     "id": "journey-01",
     "title": "JOURNEY 01",
     "subtitle": { "en": "PAST & PRESENT", "id": "MASA LALU & KINI" },
+    "accentColor": "#8b6914",
     "description": { "en": "Explore the stories that connect our past with the present, revealing the threads of tradition, memory, and transformation across Indonesian archipelago.", "id": "Jelajahi cerita-cerita yang menghubungkan masa lalu dengan masa kini, mengungkap benang tradisi, memori, dan transformasi di seluruh Nusantara." },
     "stories": [
       { "id": "story-001", "code": "J01-001", "title": "Story Title One", "location": "Makassar, Sulawesi Selatan", "pattern": "pattern1" },
@@ -23,6 +24,7 @@
     "id": "journey-02",
     "title": "JOURNEY 02",
     "subtitle": { "en": "FUTURE", "id": "MASA DEPAN" },
+    "accentColor": "#2d7d9a",
     "description": { "en": "Discover visions of tomorrow, where innovation meets tradition, and new narratives emerge from the evolving landscapes of Indonesian cities.", "id": "Temukan visi masa depan, di mana inovasi bertemu tradisi, dan narasi baru muncul dari lanskap kota-kota Indonesia yang terus berkembang." },
     "stories": [
       { "id": "story-013", "code": "J02-001", "title": "Future Story One", "location": "Jakarta, DKI Jakarta", "pattern": "pattern1" },

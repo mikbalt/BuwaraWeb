@@ -20,7 +20,7 @@ const storyCount = journey.stories.length;
 <MainLayout title={`${journey.title} - ${localize(journey.subtitle)} | Buwara`} showSplash={false}>
   <Header />
 
-  <div class="journey-page">
+  <div class="journey-page" style={`--journey-accent: ${journey.accentColor || '#3e5c68'}`}>
     <div class="container">
       <!-- Journey Header -->
       <div class="journey-header" data-animate="fade-up">
@@ -146,6 +146,7 @@ const storyCount = journey.stories.length;
   .story-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    background-color: var(--journey-accent);
   }
 
   .story-card:hover .story-pattern-wrapper :global(svg) {

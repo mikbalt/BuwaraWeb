@@ -60,12 +60,18 @@ const formatDate = (dateString: string) => {
 
 const breadcrumb = `${journey.title} > ${story.code}`;
 const totalSections = story.sections.length;
+
+// Extract first sentence from text for pull quotes
+const extractFirstSentence = (text: string): string => {
+  const match = text.match(/^[^.!?]+[.!?]/);
+  return match ? match[0].trim() : '';
+};
 ---
 
 <MainLayout title={`${localize(story.title)} - ${journey.title} | Buwara`} showSplash={false}>
-  <Header breadcrumb={breadcrumb} showProgress={true} />
+  <Header breadcrumb={breadcrumb} showProgress={true} accentColor={journey.accentColor} />
 
-  <article class="story-page">
+  <article class="story-page" style={`--journey-accent: ${journey.accentColor || '#3e5c68'}`}>
     <!-- Section Progress Dots (right side) -->
     <div class="progress-dots" id="progressDots">
       {story.sections.map((section: any, index: number) => (
@@ -109,44 +115,68 @@ const totalSections = story.sections.length;
       </section>
 
       <!-- Story Sections (each = 1 snap viewport) -->
-      {story.sections.map((section: any, index: number) => (
-        <section class="snap-section story-section" data-section-index={index}>
-          <div class="snap-section-inner">
-            <!-- Image area -->
-            <div class="section-image-area" data-animate="scale-in">
-              <img
-                src={section.image}
-                alt={localize(section.title)}
-                class="section-image"
-                loading={index === 0 ? 'eager' : 'lazy'}
-              />
-            </div>
+      {story.sections.map((section: any, index: number) => {
+        const pullQuoteEn = extractFirstSentence(localize(section.text, 'en'));
+        const pullQuoteId = extractFirstSentence(localize(section.text, 'id'));
+        return (
+          <section class="snap-section story-section" data-section-index={index}>
+            <div class="snap-section-inner">
+              <!-- Decorative watermark number -->
+              <span class="section-number-watermark" aria-hidden="true">{section.number}</span>
 
-            <!-- Text area -->
-            <div class="section-text-area">
-              <h2 class="section-title" data-animate="fade-up">
-                <span data-lang-en>{localize(section.title, 'en')}</span>
-                <span data-lang-id>{localize(section.title, 'id')}</span>
-              </h2>
-              <p class="section-subtitle">
-                <span data-lang-en>{localize(section.subtitle, 'en')}</span>
-                <span data-lang-id>{localize(section.subtitle, 'id')}</span>
-              </p>
-              <div class="section-text" data-animate="fade-in" data-animate-delay="0.2s">
-                <p data-lang-en-block>{localize(section.text, 'en')}</p>
-                <p data-lang-id-block>{localize(section.text, 'id')}</p>
+              <!-- Image area -->
+              <div class="section-image-area image-grain" data-animate="scale-in">
+                <img
+                  src={section.image}
+                  alt={localize(section.title)}
+                  class="section-image"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                />
+              </div>
+
+              <!-- Text area -->
+              <div class="section-text-area">
+                <h2 class="section-title" data-animate="fade-up">
+                  <span data-lang-en>{localize(section.title, 'en')}</span>
+                  <span data-lang-id>{localize(section.title, 'id')}</span>
+                </h2>
+                <p class="section-subtitle">
+                  <span data-lang-en>{localize(section.subtitle, 'en')}</span>
+                  <span data-lang-id>{localize(section.subtitle, 'id')}</span>
+                </p>
+
+                {/* Pull quote */}
+                {pullQuoteEn && (
+                  <blockquote class="pull-quote" data-animate="fade-in">
+                    <span data-lang-en>{pullQuoteEn}</span>
+                    <span data-lang-id>{pullQuoteId}</span>
+                  </blockquote>
+                )}
+
+                <div class="section-text" data-animate="fade-in" data-animate-delay="0.2s">
+                  <p data-lang-en-block>{localize(section.text, 'en')}</p>
+                  <p data-lang-id-block>{localize(section.text, 'id')}</p>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
 
-      <!-- Closing Question (snap) -->
+      <!-- Closing Question (snap) — per-word reveal -->
       <section class="snap-section closing-section">
         <div class="container">
-          <h3 class="closing-question" data-animate="fade-up">
-            <span data-lang-en>{localize(story.closingQuestion, 'en')}</span>
-            <span data-lang-id>{localize(story.closingQuestion, 'id')}</span>
+          <h3 class="closing-question">
+            <span data-lang-en>
+              {localize(story.closingQuestion, 'en').split(/\s+/).map((word: string, i: number) => (
+                <span class="reveal-word" style={`--word-index: ${i}`}>{word} </span>
+              ))}
+            </span>
+            <span data-lang-id>
+              {localize(story.closingQuestion, 'id').split(/\s+/).map((word: string, i: number) => (
+                <span class="reveal-word" style={`--word-index: ${i}`}>{word} </span>
+              ))}
+            </span>
           </h3>
         </div>
       </section>
@@ -261,7 +291,7 @@ const totalSections = story.sections.length;
 
   /* Snap Container */
   .story-snap-container {
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
     overflow-y: scroll;
     overflow-x: hidden;
     height: 100vh;
@@ -319,7 +349,7 @@ const totalSections = story.sections.length;
   }
 
   .journey-badge:hover {
-    background-color: var(--color-slate);
+    background-color: var(--journey-accent);
     color: var(--color-background);
   }
 
@@ -455,8 +485,8 @@ const totalSections = story.sections.length;
 
   /* Past dots - filled */
   .dot.past {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
+    background: var(--journey-accent);
+    border-color: var(--journey-accent);
   }
 
   .dot.past .dot-number {
@@ -466,13 +496,13 @@ const totalSections = story.sections.length;
 
   /* Active dot - ring with number */
   .dot.active {
-    border-color: var(--color-primary);
+    border-color: var(--journey-accent);
     border-width: 2px;
     transform: scale(1.2);
   }
 
   .dot.active .dot-number {
-    color: var(--color-primary);
+    color: var(--journey-accent);
     font-size: 0.5625rem;
   }
 
@@ -521,12 +551,13 @@ const totalSections = story.sections.length;
 
   .closing-question {
     font-family: 'Forta', sans-serif;
-    font-size: 1.25rem;
+    font-size: 2rem;
     font-weight: 500;
-    line-height: 1.5;
-    color: var(--color-primary);
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    color: var(--journey-accent);
     text-align: center;
-    max-width: 600px;
+    max-width: 700px;
     margin: 0 auto;
   }
 
@@ -630,6 +661,66 @@ const totalSections = story.sections.length;
     line-height: 1.3;
   }
 
+  /* Pull Quotes */
+  .pull-quote {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 1.125rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--color-text);
+    border-left: 3px solid var(--journey-accent);
+    padding-left: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Decorative Section Number Watermark */
+  .section-number-watermark {
+    font-family: 'Forta', sans-serif;
+    font-size: 5rem;
+    color: var(--journey-accent);
+    opacity: 0.05;
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    pointer-events: none;
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* Per-word reveal animation */
+  .reveal-word {
+    display: inline-block;
+    margin-right: 0.3em;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transition-delay: calc(var(--word-index) * 0.06s);
+  }
+
+  .reveal-word.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-word {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* Image desaturation transition */
+  .section-image {
+    transition: filter 0.5s ease;
+  }
+
+  /* Alternating section tinted background */
+  .story-section:nth-child(even) .snap-section-inner {
+    background-color: color-mix(in srgb, var(--journey-accent) 4%, transparent);
+    border-radius: 0.5rem;
+  }
+
   /* Responsive */
   @media (min-width: 768px) {
     .snap-section-inner {
@@ -664,7 +755,15 @@ const totalSections = story.sections.length;
     }
 
     .closing-question {
-      font-size: 1.5rem;
+      font-size: 2.75rem;
+    }
+
+    .pull-quote {
+      font-size: 1.375rem;
+    }
+
+    .section-number-watermark {
+      font-size: 8rem;
     }
 
     .progress-dots {
@@ -703,6 +802,10 @@ const totalSections = story.sections.length;
       font-size: 1.75rem;
     }
 
+    .closing-question {
+      font-size: 3.5rem;
+    }
+
     .progress-dots {
       right: 3rem;
     }
@@ -716,54 +819,57 @@ const totalSections = story.sections.length;
 
 <script>
   import '../../scripts/header-scroll.ts';
+  import '../../scripts/story-effects.ts';
 
-  // Scroll indicator / progress dots
-  const snapContainer = document.getElementById('storySnapContainer');
-  const dots = document.querySelectorAll('.dot');
-  const storySections = document.querySelectorAll('.story-section');
-  const progressBar = document.getElementById('header-progress-bar');
+  document.addEventListener('astro:page-load', () => {
+    // Scroll indicator / progress dots
+    const snapContainer = document.getElementById('storySnapContainer');
+    const dots = document.querySelectorAll('.dot');
+    const storySections = document.querySelectorAll('.story-section');
+    const progressBar = document.getElementById('header-progress-bar');
 
-  if (snapContainer && storySections.length > 0) {
-    const observerOptions = {
-      root: snapContainer,
-      rootMargin: '-40% 0px -40% 0px',
-      threshold: 0
-    };
+    if (snapContainer && storySections.length > 0) {
+      const observerOptions = {
+        root: snapContainer,
+        rootMargin: '-40% 0px -40% 0px',
+        threshold: 0
+      };
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const idx = parseInt(entry.target.getAttribute('data-section-index') || '0');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const idx = parseInt(entry.target.getAttribute('data-section-index') || '0');
 
-          dots.forEach((dot, i) => {
-            dot.classList.remove('past', 'active', 'future');
-            if (i < idx) dot.classList.add('past');
-            else if (i === idx) dot.classList.add('active');
-            else dot.classList.add('future');
-          });
+            dots.forEach((dot, i) => {
+              dot.classList.remove('past', 'active', 'future');
+              if (i < idx) dot.classList.add('past');
+              else if (i === idx) dot.classList.add('active');
+              else dot.classList.add('future');
+            });
 
-          // Update progress bar
-          if (progressBar) {
-            const progress = ((idx + 1) / storySections.length) * 100;
-            progressBar.style.width = `${progress}%`;
+            // Update progress bar
+            if (progressBar) {
+              const progress = ((idx + 1) / storySections.length) * 100;
+              progressBar.style.width = `${progress}%`;
+            }
           }
-        }
+        });
+      }, observerOptions);
+
+      storySections.forEach(section => observer.observe(section));
+
+      // Init dots
+      dots.forEach((dot, i) => {
+        if (i === 0) dot.classList.add('active');
+        else dot.classList.add('future');
       });
-    }, observerOptions);
 
-    storySections.forEach(section => observer.observe(section));
-
-    // Init dots
-    dots.forEach((dot, i) => {
-      if (i === 0) dot.classList.add('active');
-      else dot.classList.add('future');
-    });
-
-    // Click dot to scroll
-    dots.forEach((dot, index) => {
-      dot.addEventListener('click', () => {
-        storySections[index]?.scrollIntoView({ behavior: 'smooth' });
+      // Click dot to scroll
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          storySections[index]?.scrollIntoView({ behavior: 'smooth' });
+        });
       });
-    });
-  }
+    }
+  });
 </script>

@@ -68,6 +68,11 @@
     background-color: var(--color-background);
     color: var(--color-text);
   }
+
+  /* Journey accent color fallback */
+  :root {
+    --journey-accent: var(--color-primary);
+  }
 }
 
 /* ========================================
@@ -219,6 +224,115 @@ html[lang="id"] [data-lang-id-block] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================
+   Custom Cursor (desktop only)
+   ======================================== */
+
+.cursor-dot,
+.cursor-ring {
+  display: none;
+}
+
+@media (pointer: fine) {
+  .cursor-dot {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    will-change: transform;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .cursor-ring {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--color-primary);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    will-change: transform;
+    opacity: 0;
+    transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.15s ease;
+  }
+
+  .cursor-ring.cursor-expand {
+    width: 48px;
+    height: 48px;
+    border-color: var(--journey-accent, var(--color-primary));
+    transform-origin: center;
+  }
+
+  /* Hide default cursor when custom cursor active */
+  html {
+    cursor: none;
+  }
+
+  a, button, [role="button"] {
+    cursor: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+
+  html, a, button, [role="button"] {
+    cursor: auto;
+  }
+}
+
+/* ========================================
+   Image Grain/Noise Hover Effect
+   ======================================== */
+
+.image-grain {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  transition: opacity 0.3s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  z-index: 1;
+}
+
+.image-grain:hover::after {
+  opacity: 0.08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-grain::after {
+    display: none;
   }
 }
 
